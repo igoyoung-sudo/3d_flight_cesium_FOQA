@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # ATR 72-600 Flight Visualization 웹 애플리케이션
+  # 기존 Traefik 인스턴스를 활용하여 라우팅
+  flight-viewer:
+    build: .
+    container_name: reflight3d-viewer
+    restart: unless-stopped
+
+    # 독립 실행 모드: 포트 8084로 직접 접근 가능
+    ports:
+      - "8084:80"
+
+    labels:
+      # 기존 Traefik과 연동 (self-hosted-ai-starter-kit-traefik-1 활용)
+      - "traefik.enable=true"
+      - "traefik.http.routers.reflight3d.rule=Host(`reflight3d.flywithdata.com`)"
+      - "traefik.http.routers.reflight3d.entrypoints=web,websecure"
+      - "traefik.http.routers.reflight3d.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.reflight3d.loadbalancer.server.port=80"
+      - "traefik.docker.network=self_hosted_ai_domain_kit"
+
+    volumes:
+      # JSON 데이터 파일 마운트 (호스트에서 업데이트 가능)
+      - ./RE_atr_official.json:/usr/share/nginx/html/RE_atr_official.json:ro
+      - ./3d_model:/usr/share/nginx/html/3d_model:ro
+
+    networks:
+      - reflight3d-network
+      - traefik-network  # 기존 Traefik 네트워크에 연결
+
+networks:
+  reflight3d-network:
+    driver: bridge
+    name: reflight3d-network
+
+  # 기존 Traefik 네트워크에 연결 (외부 네트워크)
+  traefik-network:
+    name: self_hosted_ai_domain_kit
+    external: true

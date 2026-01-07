@@ -1,0 +1,46 @@
+# Binary Flight Data Files
+*.DAT
+*.dat
+
+# Generated Output Files (large JSON/CSV files)
+*_cesium.json
+*_chart.json
+*_meta.json
+*_sim.json
+*.csv
+
+# Except example/reference files
+!example_*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp

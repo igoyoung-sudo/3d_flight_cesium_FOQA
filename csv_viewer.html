@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>HL5264 Flight Data Viewer</title>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.105/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.105/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <style>
+    body, html {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    #controls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(42, 42, 42, 0.9);
+      padding: 15px;
+      border-radius: 8px;
+      color: white;
+      z-index: 1000;
+      min-width: 300px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #controls h3 {
+      margin: 0 0 10px 0;
+      color: #4fc3f7;
+      font-size: 16px;
+    }
+
+    #controls select {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      background: #333;
+      color: white;
+      border: 1px solid #555;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    #controls button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      background: #4fc3f7;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    #controls button:hover {
+      background: #0288d1;
+    }
+
+    #stats {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #555;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    #stats .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 3px 0;
+    }
+
+    #stats .stat-label {
+      color: #aaa;
+    }
+
+    #stats .stat-value {
+      color: #4fc3f7;
+      font-weight: bold;
+    }
+
+    .cesium-viewer-bottom {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <div id="controls">
+    <h3>HL5264 Flight Data</h3>
+    <select id="fileSelect">
+      <option value="HL5264_REC00019_cesium.json" selected>REC00019 (2003-07-14, 20m39s)</option>
+      <option value="HL5264_REC00020_cesium.json">REC00020 (2008-05-15, 6m20s)</option>
+      <option value="Flight_RE_Combined_cesium.json">RE.DAT (2008-05-15, 6m20s)</option>
+    </select>
+    <button id="loadBtn">Load Flight Data</button>
+    <div id="stats">
+      <div class="stat-row">
+        <span class="stat-label">Status:</span>
+        <span class="stat-value" id="status">Ready</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Frames:</span>
+        <span class="stat-value" id="frameCount">-</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Duration:</span>
+        <span class="stat-value" id="duration">-</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Current Time:</span>
+        <span class="stat-value" id="currentTime">-</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Altitude:</span>
+        <span class="stat-value" id="altitude">-</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Heading:</span>
+        <span class="stat-value" id="heading">-</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Cesium Viewer
+    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkNzZmOWNhNy0yNWY0LTRkMmUtYmM3Yi03YTI2MjY2YzQxZjMiLCJpZCI6MjU5MzE3LCJpYXQiOjE3MzU2NzQ3NzZ9.lMIWy0sRXNXJ0DfHj37_6EkZJyeF0dRGJWsvqiCi0AA';
+
+    const viewer = new Cesium.Viewer('cesiumContainer', {
+      timeline: true,
+      animation: true,
+      shouldAnimate: true,
+      baseLayerPicker: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+      navigationHelpButton: false,
+      selectionIndicator: false,
+      infoBox: false,
+      requestRenderMode: true,
+      maximumRenderTimeChange: Infinity
+    });
+
+    let currentEntity = null;
+    let flightData = null;
+    let startJulianDate = null;
+
+    // DOM elements
+    const fileSelect = document.getElementById('fileSelect');
+    const loadBtn = document.getElementById('loadBtn');
+    const statusEl = document.getElementById('status');
+    const frameCountEl = document.getElementById('frameCount');
+    const durationEl = document.getElementById('duration');
+    const currentTimeEl = document.getElementById('currentTime');
+    const altitudeEl = document.getElementById('altitude');
+    const headingEl = document.getElementById('heading');
+
+    // Load flight data
+    async function loadFlightData(filename) {
+      try {
+        statusEl.textContent = 'Fetching...';
+        statusEl.style.color = '#ffeb3b';
+
+        const response = await fetch(filename);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        statusEl.textContent = 'Parsing...';
+        flightData = await response.json();
+
+        if (!flightData || flightData.length === 0) {
+          throw new Error('No data found in file');
+        }
+
+        // Update stats
+        frameCountEl.textContent = flightData.length;
+        const durationSec = flightData[flightData.length - 1].time;
+        durationEl.textContent = `${Math.floor(durationSec / 60)}m ${Math.floor(durationSec % 60)}s`;
+
+        // Create visualization
+        statusEl.textContent = 'Rendering...';
+        setTimeout(() => {
+          createFlightVisualization();
+          statusEl.textContent = 'Ready';
+          statusEl.style.color = '#4caf50';
+        }, 10);
+
+      } catch (error) {
+        console.error('Error loading flight data:', error);
+        statusEl.textContent = 'Error: ' + error.message;
+        statusEl.style.color = '#f44336';
+        alert('Failed to load flight data: ' + error.message);
+      }
+    }
+
+    function createFlightVisualization() {
+      // Remove existing entity
+      if (currentEntity) {
+        viewer.entities.remove(currentEntity);
+      }
+
+      // Filter valid data
+      const validData = flightData.filter(d =>
+        Math.abs(d.lat) > 0.001 &&
+        Math.abs(d.lon) > 0.001 &&
+        d.alt > -500
+      );
+
+      if (validData.length === 0) {
+        alert('No valid GPS data found!');
+        return;
+      }
+
+      // Set time range
+      startJulianDate = Cesium.JulianDate.now();
+      const stopJulianDate = Cesium.JulianDate.addSeconds(
+        startJulianDate,
+        validData[validData.length - 1].time,
+        new Cesium.JulianDate()
+      );
+
+      viewer.clock.startTime = startJulianDate.clone();
+      viewer.clock.stopTime = stopJulianDate.clone();
+      viewer.clock.currentTime = startJulianDate.clone();
+      viewer.clock.clockRange = Cesium.ClockRange.LOOP_STOP;
+      viewer.clock.multiplier = 1;
+
+      viewer.timeline.zoomTo(startJulianDate, stopJulianDate);
+
+      // Create position property
+      const positionProperty = new Cesium.SampledPositionProperty();
+
+      validData.forEach(d => {
+        const time = Cesium.JulianDate.addSeconds(
+          startJulianDate,
+          d.time,
+          new Cesium.JulianDate()
+        );
+
+        // Position (convert altitude from feet to meters)
+        const position = Cesium.Cartesian3.fromDegrees(
+          d.lon,
+          d.lat,
+          d.alt * 0.3048
+        );
+        positionProperty.addSample(time, position);
+      });
+
+      // Use linear interpolation for faster performance
+      positionProperty.setInterpolationOptions({
+        interpolationDegree: 1,
+        interpolationAlgorithm: Cesium.LinearApproximation
+      });
+
+      // Create aircraft entity
+      currentEntity = viewer.entities.add({
+        availability: new Cesium.TimeIntervalCollection([
+          new Cesium.TimeInterval({
+            start: startJulianDate,
+            stop: stopJulianDate
+          })
+        ]),
+        position: positionProperty,
+
+        // Path
+        path: {
+          resolution: 1,
+          material: Cesium.Color.CYAN,
+          width: 3,
+          leadTime: 0,
+          trailTime: 120
+        },
+
+        // Point marker
+        point: {
+          pixelSize: 12,
+          color: Cesium.Color.CYAN,
+          outlineColor: Cesium.Color.WHITE,
+          outlineWidth: 3
+        },
+
+        // Label
+        label: {
+          text: 'HL5264',
+          font: '14pt monospace',
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          outlineWidth: 2,
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset: new Cesium.Cartesian2(0, -20),
+          fillColor: Cesium.Color.CYAN,
+          showBackground: true,
+          backgroundColor: new Cesium.Color(0, 0, 0, 0.7)
+        }
+      });
+
+      // Track the aircraft
+      viewer.trackedEntity = currentEntity;
+
+      // Update stats on clock tick
+      viewer.clock.onTick.addEventListener(() => {
+        updateStats();
+      });
+
+      // Zoom to first position immediately
+      const firstPos = Cesium.Cartesian3.fromDegrees(
+        validData[0].lon,
+        validData[0].lat,
+        validData[0].alt * 0.3048 + 5000
+      );
+      viewer.camera.flyTo({
+        destination: firstPos,
+        duration: 0.5
+      });
+    }
+
+    function updateStats() {
+      if (!flightData || !startJulianDate) return;
+
+      const currentTime = viewer.clock.currentTime;
+      const elapsedSeconds = Cesium.JulianDate.secondsDifference(currentTime, startJulianDate);
+
+      // Find current data point
+      const currentData = flightData.find(d => Math.abs(d.time - elapsedSeconds) < 2);
+
+      if (currentData) {
+        currentTimeEl.textContent = `${Math.floor(elapsedSeconds / 60)}m ${Math.floor(elapsedSeconds % 60)}s`;
+        altitudeEl.textContent = `${Math.round(currentData.alt)} ft`;
+        headingEl.textContent = `${Math.round(currentData.h || 0)}°`;
+      }
+    }
+
+    // Event listeners
+    loadBtn.addEventListener('click', () => {
+      const filename = fileSelect.value;
+      loadFlightData(filename);
+    });
+
+    // Auto-load REC00019 on page load
+    window.addEventListener('load', () => {
+      loadFlightData('HL5264_REC00019_cesium.json');
+    });
+  </script>
+</body>
+</html>

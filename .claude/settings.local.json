@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python parse_phase2_full.py:*)",
+      "Bash(docker compose build:*)",
+      "Bash(curl:*)",
+      "Bash(docker compose:*)"
+    ]
+  }
+}

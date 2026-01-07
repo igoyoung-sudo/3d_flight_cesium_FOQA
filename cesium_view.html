@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>ATR 72-600 Flight Simulation</title>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.105/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.105/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Phase 2: Three.js imports (global build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    body, html {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    #mainContainer {
+      display: flex;
+      flex-direction: row;  /* Phase 2: Horizontal split */
+      width: 100%;
+      height: 100%;
+    }
+
+    #leftPanel {
+      width: 70%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #rightPanel {
+      width: 30%;
+      height: 100%;
+      background: #0a0a0a;
+      position: relative;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #cesiumContainer {
+      width: 100%;
+      height: 75%;  /* 75% of leftPanel */
+      position: relative;
+    }
+
+    #chartContainer {
+      width: 100%;
+      height: 25%;  /* 25% of leftPanel */
+      background: #1a1a1a;
+      padding: 10px;
+      box-sizing: border-box;
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Phase 2: PFD Canvas */
+    #pfdCanvas {
+      width: 100%;
+      height: 45%;
+      position: relative;
+      background: #000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #threejsContainer {
+      width: 100%;
+      height: 35%;
+      position: relative;
+    }
+
+    #threejsInfo {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20%;
+      background: rgba(26, 26, 26, 0.95);
+      color: white;
+      padding: 10px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      font-size: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #threejsInfo strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #00FFFF;
+    }
+
+    #threejsInfo span {
+      display: block;
+      margin: 5px 0;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Responsive: Stack vertically on smaller screens */
+    @media (max-width: 1200px) {
+      #mainContainer {
+        flex-direction: column;
+      }
+      #leftPanel {
+        width: 100%;
+        height: 70%;
+      }
+      #rightPanel {
+        width: 100%;
+        height: 30%;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .chart-wrapper {
+      flex: 1;
+      position: relative;
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .chart-title {
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    #toolbar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(42, 42, 42, 0.9);
+      padding: 10px;
+      border-radius: 5px;
+      color: white;
+      z-index: 1000;
+      max-width: 250px;
+    }
+
+    .map-selector {
+      margin-top: 8px;
+    }
+
+    .map-selector select {
+      width: 100%;
+      padding: 5px;
+      background: #444;
+      color: white;
+      border: 1px solid #666;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* Custom Playback Control Panel - Below Toolbar */
+    #playbackPanel {
+      position: fixed;
+      top: 320px;  /* Below toolbar */
+      left: 10px;
+      width: 250px;  /* Match toolbar width */
+      background: rgba(42, 42, 42, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 8px;
+      border-radius: 5px;
+      color: white;
+      z-index: 2000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      pointer-events: all;
+      transition: all 0.3s ease;
+    }
+
+    #playbackPanel.collapsed {
+      padding: 4px 8px;
+    }
+
+    #playbackPanel.collapsed .controls-content {
+      display: none;
+    }
+
+    /* Ensure left panel has relative positioning for absolute children */
+    #leftPanel {
+      position: relative;
+    }
+
+    #toggleControlsBtn {
+      background: rgba(60, 60, 60, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      margin-left: 10px;
+      transition: all 0.2s ease;
+    }
+
+    #toggleControlsBtn:hover {
+      background: rgba(80, 80, 80, 0.9);
+    }
+
+    @media (max-width: 1200px) {
+      #playbackPanel {
+        position: fixed;
+        bottom: calc(30% + 10px);
+      }
+    }
+
+    #playbackPanel .controls-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #playbackPanel .transport-controls {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    #playbackPanel button {
+      background: rgba(60, 60, 60, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    #playbackPanel button:hover {
+      background: rgba(80, 80, 80, 0.9);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    #playbackPanel button:active {
+      transform: translateY(0);
+    }
+
+    #playbackPanel button.active {
+      background: #ff6b35;
+      border-color: #ff8555;
+    }
+
+    #playbackPanel .frame-info,
+    #playbackPanel .time-display {
+      font-size: 11px;
+      font-weight: 500;
+      color: #aaa;
+      text-align: center;
+    }
+
+    #playbackPanel .timeline-scrubber {
+      width: 100%;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #playbackPanel .info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #aaa;
+    }
+
+    #playbackPanel .timeline-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #ff6b35;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 107, 53, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    #playbackPanel .timeline-scrubber::-webkit-slider-thumb:hover {
+      width: 18px;
+      height: 18px;
+      box-shadow: 0 0 12px rgba(255, 107, 53, 0.8);
+    }
+
+    #playbackPanel .timeline-scrubber::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #ff6b35;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 107, 53, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    #playbackPanel .timeline-scrubber::-moz-range-thumb:hover {
+      width: 18px;
+      height: 18px;
+      box-shadow: 0 0 12px rgba(255, 107, 53, 0.8);
+    }
+
+    #playbackPanel .speed-controls {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #playbackPanel .speed-btn {
+      padding: 4px 6px;
+      font-size: 10px;
+      flex: 1;
+    }
+
+    #playbackPanel .speed-label {
+      font-size: 10px;
+      color: #aaa;
+      margin-right: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="mainContainer">
+    <!-- Phase 2: Left Panel (Cesium + Charts) -->
+    <div id="leftPanel">
+      <div id="cesiumContainer"></div>
+      <div id="chartContainer">
+        <div class="chart-wrapper">
+          <div class="chart-title">고도 (Altitude)</div>
+          <canvas id="altitudeChart"></canvas>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-title">속도 (Airspeed)</div>
+          <canvas id="speedChart"></canvas>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-title">제어면 (Control Surfaces)</div>
+          <canvas id="controlSurfaceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: Right Panel (PFD + Three.js) -->
+    <div id="rightPanel">
+      <!-- Phase 2: ATR 72-600 Primary Flight Display (PFD) -->
+      <canvas id="pfdCanvas"></canvas>
+
+      <div id="threejsContainer"></div>
+      <div id="threejsInfo">
+        <strong>비행 파라미터 (Flight Parameters)</strong>
+        <span id="altitudeDisplay">Altitude: -- ft</span>
+        <span id="airspeedDisplay">Airspeed: -- kts</span>
+        <span id="verticalSpeedDisplay">Vertical Speed: -- fpm</span>
+        <span id="headingDisplay">Heading: --°</span>
+        <span id="pitchDisplay">Pitch: --°</span>
+        <span id="rollDisplay">Roll: --°</span>
+        <hr style="margin: 10px 0; border-color: rgba(255,255,255,0.2);">
+        <strong>제어면 상태 (Control Surfaces)</strong>
+        <span id="aileronDisplay">Aileron: --°</span>
+        <span id="elevatorDisplay">Elevator: --°</span>
+        <span id="rudderDisplay">Rudder: --°</span>
+        <span id="flapDisplay">Flaps: --°</span>
+        <span id="spoilersDisplay">Spoilers: --</span>
+      </div>
+    </div>
+  </div>
+  <div id="toolbar">
+    <strong>ATR 72-600 Flight Sim</strong><br>
+    <small>Data: RE_atr_official.json (ATR Official Parser)</small>
+    <hr style="margin: 8px 0; border-color: rgba(255,255,255,0.3);">
+    <div style="font-size: 11px;">
+      <strong>경로 표시:</strong><br>
+      <span style="color: #00FFFF;">━━</span> 청록색: 실시간 궤적<br>
+      <span style="color: #FFA500;">━━</span> 오렌지: 전체 비행경로<br>
+      <span style="color: #FFFF00;">⬤</span> 노란점: 항공기 위치<br>
+    </div>
+    <hr style="margin: 8px 0; border-color: rgba(255,255,255,0.3);">
+    <div class="map-selector">
+      <strong style="font-size: 11px;">지도 선택:</strong><br>
+      <select id="mapSelector">
+        <option value="osm">OpenStreetMap</option>
+        <option value="esri">ESRI World Imagery</option>
+        <option value="stamen">Stamen Terrain</option>
+        <option value="cartodb-dark">CartoDB Dark</option>
+      </select>
+    </div>
+    <hr style="margin: 8px 0; border-color: rgba(255,255,255,0.3);">
+    <div style="font-size: 11px;">
+      <strong>모델 축 보정:</strong><br>
+      <label>Heading 오프셋: <span id="headingOffsetValue">-90</span>°</label><br>
+      <input type="range" id="headingOffset" min="-180" max="180" value="-90" step="10" style="width: 100%;">
+    </div>
+  </div>
+
+  <!-- Custom Playback Control Panel - Below Toolbar -->
+  <div id="playbackPanel">
+    <button id="toggleControlsBtn" title="Toggle controls" style="width: 100%; margin-bottom: 5px;">☰ Controls</button>
+    <div class="controls-content">
+      <!-- Transport Controls -->
+      <div class="transport-controls">
+        <button id="stepBackward10" title="10 frames backward">◀◀</button>
+        <button id="stepBackward1" title="1 frame backward">◀|</button>
+        <button id="playPause" class="active" title="Play/Pause (Space)">▶</button>
+        <button id="stepForward1" title="1 frame forward">|▶</button>
+        <button id="stepForward10" title="10 frames forward">▶▶</button>
+      </div>
+
+      <!-- Timeline -->
+      <input type="range" id="timelineScrubber" class="timeline-scrubber"
+             min="0" max="1644" value="0" step="1" title="Seek">
+
+      <!-- Time & Frame Info -->
+      <div class="info-row">
+        <span class="time-display" id="currentTimeDisplay">00:00/27:24</span>
+        <span class="frame-info" id="currentFrameDisplay">0/1644</span>
+      </div>
+
+      <!-- Speed Controls -->
+      <div class="speed-controls">
+        <span class="speed-label">Speed:</span>
+        <button id="speed05" class="speed-btn" data-speed="0.5">0.5</button>
+        <button id="speed10" class="speed-btn active" data-speed="1">1</button>
+        <button id="speed20" class="speed-btn" data-speed="2">2</button>
+        <button id="speed40" class="speed-btn" data-speed="4">4</button>
+        <button id="speed80" class="speed-btn" data-speed="8">8</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cesium Ion 사용하지 않음 (401 오류 방지)
+    Cesium.Ion.defaultAccessToken = undefined;
+
+    // 1. 무료 이미지 제공자 생성 함수
+    function createImageryProvider(type) {
+      switch(type) {
+        case 'osm':
+          return new Cesium.OpenStreetMapImageryProvider({
+            url: 'https://a.tile.openstreetmap.org/'
+          });
+        case 'esri':
+          return new Cesium.ArcGisMapServerImageryProvider({
+            url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
+          });
+        case 'stamen':
+          return new Cesium.UrlTemplateImageryProvider({
+            url: 'https://stamen-tiles.a.ssl.fastly.net/terrain/{z}/{x}/{y}.jpg',
+            credit: 'Map tiles by Stamen Design, under CC BY 3.0'
+          });
+        case 'cartodb-dark':
+          return new Cesium.UrlTemplateImageryProvider({
+            url: 'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            credit: '© CartoDB'
+          });
+        default:
+          return new Cesium.OpenStreetMapImageryProvider({
+            url: 'https://a.tile.openstreetmap.org/'
+          });
+      }
+    }
+
+    // 2. Cesium Viewer 초기화 (baseLayerPicker 비활성화하고 수동 설정)
+    const viewer = new Cesium.Viewer('cesiumContainer', {
+      shouldAnimate: true,
+      baseLayerPicker: false,  // Ion 의존성 제거
+      navigationHelpButton: false,
+      homeButton: true,
+      sceneModePicker: true,
+      timeline: true,
+      animation: true,
+      fullscreenButton: false,
+      geocoder: false,
+      terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+      imageryProvider: createImageryProvider('osm')
+    });
+
+    // Scene 설정
+    viewer.scene.globe.enableLighting = false;
+    viewer.scene.fog.enabled = true;
+    viewer.scene.globe.depthTestAgainstTerrain = false;
+    viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#546a7c');
+
+    console.log('✓ Cesium 뷰어 초기화 완료 (Ion 없이)');
+
+    // 지도 선택 이벤트
+    document.getElementById('mapSelector').addEventListener('change', (e) => {
+      const layers = viewer.imageryLayers;
+      layers.removeAll();
+      layers.addImageryProvider(createImageryProvider(e.target.value));
+      console.log(`지도 변경: ${e.target.value}`);
+    });
+
+    // 모델 방향 보정 설정 (전역 변수)
+    let globalHeadingOffset = -90;  // 기본값: -90도
+
+    // Phase 2: Three.js renderer (global)
+    let threejsRenderer = null;
+
+    // Heading 오프셋 슬라이더 이벤트
+    document.getElementById('headingOffset').addEventListener('input', (e) => {
+      globalHeadingOffset = parseInt(e.target.value);
+      document.getElementById('headingOffsetValue').textContent = globalHeadingOffset;
+      console.log(`Heading 오프셋 변경: ${globalHeadingOffset}°`);
+      // 실시간 업데이트를 위해서는 orientation을 다시 계산해야 하지만,
+      // 여기서는 다음 데이터 로드 시 적용됨
+    });
+
+    // ===== Phase 2: ThreeJSRenderer Class =====
+    class ThreeJSRenderer {
+      constructor(containerElement) {
+        this.container = containerElement;
+        this.scene = new THREE.Scene();
+        this.scene.background = new THREE.Color(0x0a0a0a);
+
+        // Camera setup: 45° FOV, perspective
+        const aspect = this.container.clientWidth / this.container.clientHeight;
+        this.camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
+        this.camera.position.set(15, 5, 15);
+
+        // Renderer with antialiasing
+        this.renderer = new THREE.WebGLRenderer({ antialias: true });
+        this.renderer.setSize(this.container.clientWidth, this.container.clientHeight);
+        this.renderer.setPixelRatio(window.devicePixelRatio);
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.container.appendChild(this.renderer.domElement);
+
+        // OrbitControls for camera manipulation
+        this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.05;
+        this.controls.minDistance = 5;
+        this.controls.maxDistance = 100;
+        this.controls.target.set(0, 0, 0);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        this.scene.add(ambientLight);
+
+        const sunLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        sunLight.position.set(10, 20, 10);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 2048;
+        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.camera.near = 0.5;
+        sunLight.shadow.camera.far = 500;
+        this.scene.add(sunLight);
+
+        // Ground plane
+        const groundGeometry = new THREE.PlaneGeometry(100, 100);
+        const groundMaterial = new THREE.ShadowMaterial({ opacity: 0.3 });
+        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -5;
+        ground.receiveShadow = true;
+        this.scene.add(ground);
+
+        // Reference grid
+        const gridHelper = new THREE.GridHelper(100, 100, 0x444444, 0x222222);
+        gridHelper.position.y = -4.99;
+        this.scene.add(gridHelper);
+
+        // Aircraft model and control surfaces
+        this.aircraftModel = null;
+        this.controlSurfaceNodes = {};
+        this.loadAircraftModel();
+
+        // Window resize handler
+        window.addEventListener('resize', () => this.handleResize());
+
+        console.log('✓ Three.js scene initialized');
+      }
+
+      handleResize() {
+        const width = this.container.clientWidth;
+        const height = this.container.clientHeight;
+        this.camera.aspect = width / height;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(width, height);
+      }
+
+      loadAircraftModel() {
+        const loader = new THREE.GLTFLoader();
+        loader.load(
+          '3d_model/atr72/scene.gltf',
+          (gltf) => {
+            this.aircraftModel = gltf.scene;
+            this.aircraftModel.scale.set(0.5, 0.5, 0.5);
+
+            // Center model
+            const box = new THREE.Box3().setFromObject(this.aircraftModel);
+            const center = box.getCenter(new THREE.Vector3());
+            this.aircraftModel.position.sub(center);
+
+            // Enable shadows
+            this.aircraftModel.traverse((child) => {
+              if (child.isMesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
+                // Enhance materials
+                if (child.material) {
+                  child.material.metalness = 0.6;
+                  child.material.roughness = 0.4;
+                }
+              }
+            });
+
+            this.identifyControlSurfaces();
+            this.scene.add(this.aircraftModel);
+            console.log('✓ Aircraft model loaded');
+          },
+          (progress) => {
+            const percent = (progress.loaded / progress.total) * 100;
+            console.log(`Loading model: ${percent.toFixed(1)}%`);
+          },
+          (error) => {
+            console.error('✗ Failed to load aircraft model:', error);
+            // Create fallback: simple box representing aircraft
+            const fallbackGeometry = new THREE.BoxGeometry(10, 2, 2);
+            const fallbackMaterial = new THREE.MeshStandardMaterial({ color: 0x00FFFF });
+            this.aircraftModel = new THREE.Mesh(fallbackGeometry, fallbackMaterial);
+            this.aircraftModel.castShadow = true;
+            this.scene.add(this.aircraftModel);
+            console.log('⚠ Using fallback aircraft model (box)');
+          }
+        );
+      }
+
+      identifyControlSurfaces() {
+        // Debug: Log all node names to identify control surfaces
+        console.log('=== GLTF Node Structure ===');
+        this.aircraftModel.traverse((node) => {
+          if (node.isMesh) {
+            const vertexCount = node.geometry.attributes.position.count;
+            console.log(`Node: ${node.name}, Vertices: ${vertexCount}`);
+          }
+        });
+
+        // Manual mapping (requires calibration based on actual model)
+        // These are placeholder names - adjust based on actual GLTF structure
+        this.aircraftModel.traverse((node) => {
+          // Aileron: Typically on wing trailing edges
+          if (node.name.includes('aileron') || node.name.includes('Circle.025')) {
+            this.createControlSurfacePivot(node, 'aileron',
+              new THREE.Vector3(10, 0, 0),  // Hinge position (calibrate)
+              new THREE.Vector3(1, 0, 0));  // Hinge axis (X)
+            console.log(`✓ Aileron identified: ${node.name}`);
+          }
+          // Elevator: H-stabilizer
+          if (node.name.includes('elevator') || node.name.includes('Circle.026')) {
+            this.createControlSurfacePivot(node, 'elevator',
+              new THREE.Vector3(-15, 0, 0),
+              new THREE.Vector3(1, 0, 0));
+            console.log(`✓ Elevator identified: ${node.name}`);
+          }
+          // Rudder: V-stabilizer
+          if (node.name.includes('rudder') || node.name.includes('Circle.027')) {
+            this.createControlSurfacePivot(node, 'rudder',
+              new THREE.Vector3(-15, 2, 0),
+              new THREE.Vector3(0, 1, 0));  // Y axis
+            console.log(`✓ Rudder identified: ${node.name}`);
+          }
+        });
+      }
+
+      createControlSurfacePivot(surfaceNode, surfaceType, hingePos, hingeAxis) {
+        const pivot = new THREE.Group();
+        pivot.position.copy(hingePos);
+
+        const originalParent = surfaceNode.parent;
+        originalParent.remove(surfaceNode);
+        pivot.add(surfaceNode);
+        originalParent.add(pivot);
+
+        surfaceNode.position.sub(hingePos);
+
+        this.controlSurfaceNodes[surfaceType] = {
+          pivot: pivot,
+          node: surfaceNode,
+          axis: hingeAxis
+        };
+      }
+
+      updateControlSurfaces(controlData) {
+        // Update aileron
+        if (this.controlSurfaceNodes.aileron) {
+          const rad = THREE.MathUtils.degToRad(controlData.aileron || 0);
+          this.controlSurfaceNodes.aileron.pivot.rotation.x = rad;
+        }
+        // Update elevator
+        if (this.controlSurfaceNodes.elevator) {
+          const rad = THREE.MathUtils.degToRad(controlData.elevator || 0);
+          this.controlSurfaceNodes.elevator.pivot.rotation.x = rad;
+        }
+        // Update rudder
+        if (this.controlSurfaceNodes.rudder) {
+          const rad = THREE.MathUtils.degToRad(controlData.rudder || 0);
+          this.controlSurfaceNodes.rudder.pivot.rotation.y = rad;
+        }
+
+        // Update display values
+        document.getElementById('aileronDisplay').textContent =
+          `Aileron: ${(controlData.aileron || 0).toFixed(1)}°`;
+        document.getElementById('elevatorDisplay').textContent =
+          `Elevator: ${(controlData.elevator || 0).toFixed(2)}°`;
+        document.getElementById('rudderDisplay').textContent =
+          `Rudder: ${(controlData.rudder || 0).toFixed(1)}°`;
+        document.getElementById('flapDisplay').textContent =
+          `Flaps: ${(controlData.flaps || 0).toFixed(1)}°`;
+        document.getElementById('spoilersDisplay').textContent =
+          `Spoilers: L=${controlData.spoilers_l || 0} R=${controlData.spoilers_r || 0}`;
+      }
+
+      updateAttitude(attitudeData) {
+        if (!this.aircraftModel) return;
+
+        // Convert aviation angles to Three.js rotations
+        // Aviation: Heading (0° = North, CW), Pitch (nose up = +), Roll (right wing down = +)
+        // Three.js: Y-up coordinate system
+
+        const pitch = THREE.MathUtils.degToRad(attitudeData.pitch || 0);
+        const roll = THREE.MathUtils.degToRad(attitudeData.roll || 0);
+        const heading = THREE.MathUtils.degToRad(attitudeData.heading || 0);
+
+        // Apply rotations in the correct order: Heading (Y), Pitch (X), Roll (Z)
+        // Note: Three.js uses Euler angles in XYZ order by default
+        this.aircraftModel.rotation.order = 'YXZ';
+        this.aircraftModel.rotation.y = heading;
+        this.aircraftModel.rotation.x = pitch;
+        this.aircraftModel.rotation.z = -roll;  // Negative for correct roll direction
+      }
+
+      render() {
+        this.controls.update();
+        this.renderer.render(this.scene, this.camera);
+      }
+    }
+
+    // ========== Phase 2: PFD Renderer Class ==========
+    class PFDRenderer {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+
+        // Initialize flight data BEFORE resizeCanvas/render
+        this.airspeed = 0;
+        this.altitude = 0;
+        this.pitch = 0;
+        this.roll = 0;
+        this.heading = 0;
+        this.verticalSpeed = 0;
+
+        // Now safe to render
+        this.resizeCanvas();
+        window.addEventListener('resize', () => this.resizeCanvas());
+      }
+
+      resizeCanvas() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width;
+        this.canvas.height = rect.height;
+        this.width = this.canvas.width;
+        this.height = this.canvas.height;
+        this.render();
+      }
+
+      update(flightData) {
+        if (!flightData) return;
+        this.airspeed = flightData.spd || 0;
+        this.altitude = flightData.alt || 0;
+        this.pitch = flightData.p || 0;
+        this.roll = flightData.r || 0;
+        this.heading = flightData.h || 0;
+        this.verticalSpeed = flightData.vs || 0;
+        this.render();
+      }
+
+      render() {
+        const ctx = this.ctx;
+        const w = this.width;
+        const h = this.height;
+
+        // Clear canvas
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, w, h);
+
+        // Layout dimensions
+        const tapeWidth = w * 0.20;  // Speed/Alt tape width
+        const centerWidth = w - 2 * tapeWidth;  // ADI width
+        const headingHeight = h * 0.15;  // Heading indicator height
+
+        // Draw components
+        this.drawSpeedTape(ctx, 0, 0, tapeWidth, h - headingHeight);
+        this.drawAltitudeTape(ctx, w - tapeWidth, 0, tapeWidth, h - headingHeight);
+        this.drawADI(ctx, tapeWidth, 0, centerWidth, h - headingHeight);
+        this.drawHeadingIndicator(ctx, 0, h - headingHeight, w, headingHeight);
+      }
+
+      // Speed Tape (Left Side)
+      drawSpeedTape(ctx, x, y, width, height) {
+        const centerY = height / 2;
+        const pixelsPerKnot = height / 80;  // 80 knots visible range
+
+        // Background
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.fillRect(x, y, width, height);
+
+        // Tick marks
+        ctx.strokeStyle = '#0f0';
+        ctx.fillStyle = '#0f0';
+        ctx.font = '14px monospace';
+        ctx.textAlign = 'right';
+
+        const startSpeed = Math.max(0, Math.floor(this.airspeed / 10) * 10 - 40);
+        for (let spd = startSpeed; spd <= startSpeed + 80; spd += 10) {
+          const offset = (this.airspeed - spd) * pixelsPerKnot;
+          const tickY = y + centerY + offset;
+
+          if (tickY < y || tickY > y + height) continue;
+
+          // Major tick
+          ctx.beginPath();
+          ctx.moveTo(x + width - 30, tickY);
+          ctx.lineTo(x + width - 10, tickY);
+          ctx.stroke();
+
+          // Label
+          ctx.fillText(spd.toFixed(0), x + width - 35, tickY + 5);
+        }
+
+        // Current speed box
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x + width - 65, y + centerY - 20, 60, 40);
+        ctx.strokeStyle = '#0f0';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + width - 65, y + centerY - 20, 60, 40);
+
+        ctx.fillStyle = '#0f0';
+        ctx.font = 'bold 18px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(this.airspeed.toFixed(0), x + width - 35, y + centerY + 6);
+
+        // Label
+        ctx.font = '12px sans-serif';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText('IAS (kts)', x + width / 2, y + 20);
+      }
+
+      // Altitude Tape (Right Side)
+      drawAltitudeTape(ctx, x, y, width, height) {
+        const centerY = height / 2;
+        const pixelsPerFoot = height / 800;  // 800 ft visible range
+
+        // Background
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.fillRect(x, y, width, height);
+
+        // Tick marks
+        ctx.strokeStyle = '#0ff';
+        ctx.fillStyle = '#0ff';
+        ctx.font = '14px monospace';
+        ctx.textAlign = 'left';
+
+        const startAlt = Math.floor(this.altitude / 100) * 100 - 400;
+        for (let alt = startAlt; alt <= startAlt + 800; alt += 100) {
+          const offset = (this.altitude - alt) * pixelsPerFoot;
+          const tickY = y + centerY + offset;
+
+          if (tickY < y || tickY > y + height) continue;
+
+          // Major tick
+          ctx.beginPath();
+          ctx.moveTo(x + 10, tickY);
+          ctx.lineTo(x + 30, tickY);
+          ctx.stroke();
+
+          // Label
+          ctx.fillText((alt / 100).toFixed(0), x + 35, tickY + 5);
+        }
+
+        // Current altitude box
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x + 5, y + centerY - 20, 70, 40);
+        ctx.strokeStyle = '#0ff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 5, y + centerY - 20, 70, 40);
+
+        ctx.fillStyle = '#0ff';
+        ctx.font = 'bold 18px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(this.altitude.toFixed(0), x + 40, y + centerY + 6);
+
+        // Vertical Speed Indicator
+        const vsBoxY = y + centerY + 50;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+        ctx.fillRect(x + 10, vsBoxY, width - 20, 30);
+        ctx.strokeStyle = '#0ff';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 10, vsBoxY, width - 20, 30);
+
+        ctx.fillStyle = this.verticalSpeed > 0 ? '#0f0' : (this.verticalSpeed < 0 ? '#f00' : '#fff');
+        ctx.font = '14px monospace';
+        ctx.textAlign = 'center';
+        const vsText = this.verticalSpeed > 0 ? '↑' : (this.verticalSpeed < 0 ? '↓' : '─');
+        ctx.fillText(`${vsText}${Math.abs(this.verticalSpeed).toFixed(0)}`, x + width / 2, vsBoxY + 20);
+
+        // Label
+        ctx.font = '12px sans-serif';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText('ALT (ft)', x + width / 2, y + 20);
+      }
+
+      // ADI - Attitude Director Indicator (Center)
+      drawADI(ctx, x, y, width, height) {
+        const centerX = x + width / 2;
+        const centerY = y + height / 2;
+        const radius = Math.min(width, height) * 0.4;
+
+        ctx.save();
+        ctx.translate(centerX, centerY);
+
+        // Clip to circle
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Rotate for roll
+        ctx.rotate(-this.roll * Math.PI / 180);
+
+        // Sky/Ground split (based on pitch)
+        const pitchPixels = this.pitch * radius / 30;  // 30° = radius
+
+        // Sky (blue)
+        ctx.fillStyle = '#0088ff';
+        ctx.fillRect(-radius, -radius - pitchPixels, radius * 2, radius + pitchPixels);
+
+        // Ground (brown)
+        ctx.fillStyle = '#8b4513';
+        ctx.fillRect(-radius, -pitchPixels, radius * 2, radius * 2);
+
+        // Horizon line
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-radius, -pitchPixels);
+        ctx.lineTo(radius, -pitchPixels);
+        ctx.stroke();
+
+        // Pitch ladder
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.font = '12px monospace';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+
+        for (let deg = -30; deg <= 30; deg += 10) {
+          if (deg === 0) continue;
+          const py = -pitchPixels - deg * radius / 30;
+          const lineWidth = deg % 20 === 0 ? 60 : 40;
+
+          ctx.beginPath();
+          ctx.moveTo(-lineWidth / 2, py);
+          ctx.lineTo(lineWidth / 2, py);
+          ctx.stroke();
+
+          if (deg % 20 === 0) {
+            ctx.fillText(deg.toString(), -lineWidth / 2 - 20, py + 5);
+            ctx.fillText(deg.toString(), lineWidth / 2 + 20, py + 5);
+          }
+        }
+
+        ctx.restore();
+
+        // Aircraft symbol (fixed, not rotated)
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.strokeStyle = '#ff0';
+        ctx.lineWidth = 4;
+
+        // Wings
+        ctx.beginPath();
+        ctx.moveTo(-60, 0);
+        ctx.lineTo(-20, 0);
+        ctx.moveTo(20, 0);
+        ctx.lineTo(60, 0);
+        ctx.stroke();
+
+        // Center dot
+        ctx.fillStyle = '#ff0';
+        ctx.beginPath();
+        ctx.arc(0, 0, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        // Roll indicator arc (top)
+        ctx.save();
+        ctx.translate(centerX, centerY);
+
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius + 10, -Math.PI * 0.8, -Math.PI * 0.2);
+        ctx.stroke();
+
+        // Roll tick marks
+        for (let deg of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) {
+          const angle = -deg * Math.PI / 180 - Math.PI / 2;
+          const r1 = radius + 10;
+          const r2 = deg % 30 === 0 ? radius + 20 : radius + 15;
+
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(angle) * r1, Math.sin(angle) * r1);
+          ctx.lineTo(Math.cos(angle) * r2, Math.sin(angle) * r2);
+          ctx.stroke();
+        }
+
+        // Roll pointer (triangle)
+        const rollAngle = -this.roll * Math.PI / 180 - Math.PI / 2;
+        const pointerR = radius + 25;
+        ctx.fillStyle = '#ff0';
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(rollAngle) * pointerR, Math.sin(rollAngle) * pointerR);
+        ctx.lineTo(Math.cos(rollAngle - 0.2) * (pointerR - 10), Math.sin(rollAngle - 0.2) * (pointerR - 10));
+        ctx.lineTo(Math.cos(rollAngle + 0.2) * (pointerR - 10), Math.sin(rollAngle + 0.2) * (pointerR - 10));
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+
+        // Outer border
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Heading Indicator (Bottom)
+      drawHeadingIndicator(ctx, x, y, width, height) {
+        const centerX = x + width / 2;
+        const centerY = y + height / 2;
+        const pixelsPerDegree = width / 60;  // 60° visible range
+
+        // Background
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+        ctx.fillRect(x, y, width, height);
+
+        // Compass tape
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, width, height);
+        ctx.clip();
+
+        ctx.strokeStyle = '#fff';
+        ctx.fillStyle = '#fff';
+        ctx.font = '14px monospace';
+        ctx.textAlign = 'center';
+
+        const startHeading = Math.floor(this.heading / 10) * 10 - 30;
+        for (let hdg = startHeading; hdg <= startHeading + 60; hdg += 10) {
+          const normHdg = ((hdg % 360) + 360) % 360;
+          const offset = (this.heading - hdg) * pixelsPerDegree;
+          const tickX = centerX - offset;
+
+          if (tickX < x || tickX > x + width) continue;
+
+          // Major tick
+          ctx.beginPath();
+          ctx.moveTo(tickX, y + 10);
+          ctx.lineTo(tickX, y + 30);
+          ctx.stroke();
+
+          // Cardinal direction label
+          const cardinals = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
+          const label = cardinals[normHdg] || normHdg.toFixed(0);
+          ctx.fillText(label, tickX, y + 45);
+        }
+
+        ctx.restore();
+
+        // Current heading box
+        ctx.fillStyle = '#000';
+        ctx.fillRect(centerX - 40, y + height - 35, 80, 30);
+        ctx.strokeStyle = '#f0f';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(centerX - 40, y + height - 35, 80, 30);
+
+        ctx.fillStyle = '#f0f';
+        ctx.font = 'bold 18px monospace';
+        ctx.textAlign = 'center';
+        const normHeading = ((this.heading % 360) + 360) % 360;
+        ctx.fillText(normHeading.toFixed(0) + '°', centerX, y + height - 13);
+
+        // Center triangle pointer
+        ctx.fillStyle = '#f0f';
+        ctx.beginPath();
+        ctx.moveTo(centerX, y + 5);
+        ctx.lineTo(centerX - 8, y + 15);
+        ctx.lineTo(centerX + 8, y + 15);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // ===== PlaybackController Class =====
+    class PlaybackController {
+      constructor(viewer) {
+        this.viewer = viewer;
+        this.isPlaying = false;
+        this.currentFrame = 0;
+        this.totalFrames = 0;
+        this.speed = 1.0;
+        this.frameRate = 60;
+        this.animationId = null;
+        this.lastFrameTime = 0;
+        this.startTime = null;
+        this.charts = null; // Will be set after charts are created
+        this.flightData = null; // Phase 2: Flight data for control surfaces
+        this.pfdRenderer = null; // Phase 2: PFD renderer
+      }
+
+      setTotalFrames(total) {
+        this.totalFrames = total;
+        document.getElementById('timelineScrubber').max = total - 1;
+        this.updateDisplay();
+      }
+
+      play() {
+        if (!this.isPlaying && this.totalFrames > 0) {
+          this.isPlaying = true;
+          this.lastFrameTime = performance.now();
+          document.getElementById('playPause').innerHTML = '⏸';
+          console.log('▶ Playback started');
+        }
+      }
+
+      pause() {
+        if (this.isPlaying) {
+          this.isPlaying = false;
+          document.getElementById('playPause').innerHTML = '▶';
+          console.log('⏸ Playback paused');
+        }
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.pause();
+        } else {
+          this.play();
+        }
+      }
+
+      step(delta) {
+        const newFrame = Math.max(0, Math.min(this.totalFrames - 1, this.currentFrame + delta));
+        this.seek(newFrame);
+      }
+
+      seek(frameIndex) {
+        this.currentFrame = Math.max(0, Math.min(this.totalFrames - 1, Math.floor(frameIndex)));
+
+        // Update Cesium clock
+        if (this.startTime) {
+          const targetTime = Cesium.JulianDate.addSeconds(
+            this.startTime,
+            this.currentFrame,
+            new Cesium.JulianDate()
+          );
+          this.viewer.clock.currentTime = targetTime;
+        }
+
+        this.updateDisplay();
+        this.updateCharts();
+      }
+
+      setSpeed(multiplier) {
+        this.speed = multiplier;
+
+        // Update active button
+        document.querySelectorAll('.speed-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        const activeBtn = document.querySelector(`[data-speed="${multiplier}"]`);
+        if (activeBtn) {
+          activeBtn.classList.add('active');
+        }
+
+        console.log(`Speed set to ${multiplier}x`);
+      }
+
+      update() {
+        if (this.isPlaying && this.totalFrames > 0) {
+          const now = performance.now();
+          const deltaTime = (now - this.lastFrameTime) / 1000; // seconds
+          this.lastFrameTime = now;
+
+          // Calculate frame increment based on speed
+          const frameIncrement = this.speed * deltaTime;
+          this.currentFrame += frameIncrement;
+
+          // Loop at end
+          if (this.currentFrame >= this.totalFrames - 1) {
+            this.currentFrame = 0;
+          }
+
+          // Update Cesium clock
+          if (this.startTime) {
+            const targetTime = Cesium.JulianDate.addSeconds(
+              this.startTime,
+              this.currentFrame,
+              new Cesium.JulianDate()
+            );
+            this.viewer.clock.currentTime = targetTime;
+          }
+
+          this.updateDisplay();
+
+          // Update charts at lower frequency (30 FPS)
+          if (Math.floor(this.currentFrame) % 2 === 0) {
+            this.updateCharts();
+          }
+
+          // Phase 2: Update Three.js control surfaces (60 FPS)
+          this.updateThreeJS();
+
+          // Phase 2: Update PFD (60 FPS)
+          this.updatePFD();
+        }
+      }
+
+      updateDisplay() {
+        const frameNum = Math.floor(this.currentFrame);
+
+        // Update frame counter
+        document.getElementById('currentFrameDisplay').textContent =
+          `Frame: ${frameNum}/${this.totalFrames}`;
+
+        // Update timeline scrubber
+        document.getElementById('timelineScrubber').value = frameNum;
+
+        // Update time display (MM:SS format)
+        const currentSeconds = frameNum;
+        const totalSeconds = this.totalFrames;
+
+        const timeDisplay = document.getElementById('currentTimeDisplay');
+        if (timeDisplay) {
+          timeDisplay.textContent =
+            `${this.formatTime(currentSeconds)}/${this.formatTime(totalSeconds)}`;
+        }
+      }
+
+      updateCharts() {
+        if (this.charts) {
+          const frameNum = Math.floor(this.currentFrame);
+
+          // Update chart current position indicators
+          if (this.charts.altitude && this.charts.altitude.options.plugins.currentPosition) {
+            this.charts.altitude.options.plugins.currentPosition.currentIndex = frameNum;
+            this.charts.altitude.update('none'); // Update without animation
+          }
+
+          if (this.charts.speed && this.charts.speed.options.plugins.currentPosition) {
+            this.charts.speed.options.plugins.currentPosition.currentIndex = frameNum;
+            this.charts.speed.update('none');
+          }
+
+          // Phase 2: Update control surface chart
+          if (this.charts.controlSurface && this.charts.controlSurface.options.plugins.currentPosition) {
+            this.charts.controlSurface.options.plugins.currentPosition.currentIndex = frameNum;
+            this.charts.controlSurface.update('none');
+          }
+        }
+      }
+
+      // Phase 2: Update Three.js control surfaces and flight parameters
+      updateThreeJS() {
+        if (!threejsRenderer || !this.flightData) return;
+
+        const frameIdx = Math.floor(this.currentFrame);
+        if (frameIdx >= 0 && frameIdx < this.flightData.length) {
+          const data = this.flightData[frameIdx];
+
+          // Update flight parameters display
+          document.getElementById('altitudeDisplay').textContent =
+            `Altitude: ${(data.alt || 0).toFixed(0)} ft`;
+          document.getElementById('airspeedDisplay').textContent =
+            `Airspeed: ${(data.spd || 0).toFixed(1)} kts`;
+          document.getElementById('verticalSpeedDisplay').textContent =
+            `Vertical Speed: ${(data.vs || 0).toFixed(0)} fpm`;
+          document.getElementById('headingDisplay').textContent =
+            `Heading: ${(data.h || 0).toFixed(1)}°`;
+          document.getElementById('pitchDisplay').textContent =
+            `Pitch: ${(data.p || 0).toFixed(2)}°`;
+          document.getElementById('rollDisplay').textContent =
+            `Roll: ${(data.r || 0).toFixed(2)}°`;
+
+          // Calculate average flap position
+          const flaps = ((data.flap_lh || 0) + (data.flap_rh || 0)) / 2;
+
+          threejsRenderer.updateControlSurfaces({
+            aileron: data.aileron || 0,
+            elevator: data.elevator || 0,
+            rudder: data.rudder || 0,
+            flaps: flaps,
+            spoilers_l: data.spoilers_l || 0,
+            spoilers_r: data.spoilers_r || 0
+          });
+
+          // Update aircraft attitude (pitch, roll, yaw)
+          threejsRenderer.updateAttitude({
+            pitch: data.p || 0,
+            roll: data.r || 0,
+            heading: data.h || 0
+          });
+        }
+      }
+
+      // Phase 2: Update PFD (Primary Flight Display)
+      updatePFD() {
+        if (!this.pfdRenderer || !this.flightData) return;
+
+        const frameIdx = Math.floor(this.currentFrame);
+        if (frameIdx >= 0 && frameIdx < this.flightData.length) {
+          const data = this.flightData[frameIdx];
+          this.pfdRenderer.update(data);
+        }
+      }
+
+      formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      setCharts(charts) {
+        this.charts = charts;
+      }
+
+      setStartTime(startTime) {
+        this.startTime = startTime;
+      }
+
+      // Phase 2: Set flight data for control surfaces
+      setFlightData(flightData) {
+        this.flightData = flightData;
+      }
+
+      // Phase 2: Set PFD renderer
+      setPFDRenderer(pfdRenderer) {
+        this.pfdRenderer = pfdRenderer;
+      }
+    }
+
+    // Initialize PlaybackController
+    const playbackController = new PlaybackController(viewer);
+
+    // 3. 개선된 데이터 보간 함수
+
+    // GPS 유효성 검증 함수 (절대 범위 체크)
+    const isValidGPS = (lat, lon) => {
+      return lat !== 0 && lon !== 0 &&
+             lat >= -90 && lat <= 90 &&
+             lon >= -180 && lon <= 180;
+    };
+
+    // 경도 정규화 (180도 경계 처리)
+    function normalizeLongitude(lon) {
+      while (lon > 180) lon -= 360;
+      while (lon < -180) lon += 360;
+      return lon;
+    }
+
+    // 두 경도 간의 최단 거리 계산 (대권 항로 고려)
+    function longitudeDifference(lon1, lon2) {
+      let diff = lon2 - lon1;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      return diff;
+    }
+
+    // Catmull-Rom 스플라인 보간 (부드러운 곡선)
+    function catmullRomInterpolate(p0, p1, p2, p3, t) {
+      const t2 = t * t;
+      const t3 = t2 * t;
+
+      return 0.5 * (
+        (2 * p1) +
+        (-p0 + p2) * t +
+        (2*p0 - 5*p1 + 4*p2 - p3) * t2 +
+        (-p0 + 3*p1 - 3*p2 + p3) * t3
+      );
+    }
+
+    // 향상된 GPS 보간 (경도 점프 및 곡선 경로 처리)
+    function interpolateGPS(data) {
+      const result = [...data];
+
+      for (let i = 0; i < result.length; i++) {
+        // 경도 정규화
+        if (result[i].lon !== undefined) {
+          result[i].lon = normalizeLongitude(result[i].lon);
+        }
+
+        // 유효하지 않은 GPS 데이터 보간
+        if (!isValidGPS(result[i].lat, result[i].lon)) {
+          let prevIdx = i - 1;
+          let nextIdx = i + 1;
+
+          // 유효한 이전/다음 데이터 찾기
+          while (prevIdx >= 0 && !isValidGPS(result[prevIdx].lat, result[prevIdx].lon)) prevIdx--;
+          while (nextIdx < result.length && !isValidGPS(result[nextIdx].lat, result[nextIdx].lon)) nextIdx++;
+
+          // Catmull-Rom을 위한 제어점 (p0, p1, p2, p3)
+          const p0Idx = Math.max(0, prevIdx - 1);
+          const p3Idx = Math.min(result.length - 1, nextIdx + 1);
+
+          if (prevIdx >= 0 && nextIdx < result.length && (nextIdx - prevIdx) <= 10) {
+            const prev = result[prevIdx];
+            const next = result[nextIdx];
+            const p0 = result[p0Idx];
+            const p3 = result[p3Idx];
+
+            const t = (i - prevIdx) / (nextIdx - prevIdx);
+
+            // Catmull-Rom 스플라인으로 위도 보간
+            if (p0Idx !== prevIdx && p3Idx !== nextIdx) {
+              result[i].lat = catmullRomInterpolate(p0.lat, prev.lat, next.lat, p3.lat, t);
+            } else {
+              // 경계에서는 선형 보간
+              result[i].lat = prev.lat + (next.lat - prev.lat) * t;
+            }
+
+            // 경도는 최단 거리로 보간 (대권 항로)
+            const lonDiff = longitudeDifference(prev.lon, next.lon);
+            result[i].lon = normalizeLongitude(prev.lon + lonDiff * t);
+
+            // 고도 및 자세도 보간
+            result[i].alt = prev.alt + (next.alt - prev.alt) * t;
+            if (prev.h !== undefined && next.h !== undefined) {
+              result[i].h = prev.h + (next.h - prev.h) * t;
+            }
+          }
+        }
+      }
+
+      return result;
+    }
+
+    function isValidValue(val) {
+      return val !== undefined && val !== null && val !== 0 && !isNaN(val);
+    }
+
+    async function loadFlightData() {
+      try {
+        // 4. 고정밀 파싱 데이터 불러오기 (MSB+LSB 24비트)
+        console.log('RE_atr_official.json 로딩 시작...');
+        const response = await fetch('RE_atr_official.json');
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        let flightData = await response.json();
+        console.log(`비행 데이터 로드 완료: ${flightData.length}개 프레임`);
+
+        // 시작 시간 설정
+        const start = Cesium.JulianDate.fromDate(new Date());
+        const stop = Cesium.JulianDate.addSeconds(start, flightData.length, new Cesium.JulianDate());
+
+        viewer.clock.startTime = start.clone();
+        viewer.clock.stopTime = stop.clone();
+        viewer.clock.currentTime = start.clone();
+        viewer.clock.clockRange = Cesium.ClockRange.LOOP_STOP;
+        viewer.clock.multiplier = 1;
+
+        // 6. 향상된 GPS 데이터 보간 (Catmull-Rom 스플라인 사용)
+        console.log(`원본 데이터: ${flightData.length}개 프레임`);
+        flightData = interpolateGPS(flightData);
+        console.log('✓ Catmull-Rom 스플라인 보간 완료');
+
+        // 7. 유효한 GPS 데이터만 필터링 (위치 제한 제거)
+        const validFlightData = flightData.filter(d =>
+          isValidGPS(d.lat, d.lon) &&
+          d.alt > -500 && d.alt < 50000
+        );
+        console.log(`유효 데이터: ${validFlightData.length}/${flightData.length}개 (보정 후)`);
+
+        if (validFlightData.length === 0) {
+          alert('유효한 비행 데이터가 없습니다!');
+          return;
+        }
+
+        // 7. 부드러운 경로를 위한 추가 중간점 생성
+        let interpolatedData = [...validFlightData];
+
+        // 프레임 간격이 큰 구간에 중간점 추가 (Hermite 보간 품질 향상)
+        for (let i = 1; i < interpolatedData.length; i++) {
+          const prev = interpolatedData[i - 1];
+          const curr = interpolatedData[i];
+
+          // 프레임 간격이 5보다 크면 중간 데이터 추가
+          const frameDiff = curr.t - prev.t;
+          if (frameDiff > 5) {
+            const steps = Math.min(Math.floor(frameDiff / 2), 10); // 최대 10개 중간점
+            const insertedPoints = [];
+
+            for (let s = 1; s < steps; s++) {
+              const t = s / steps;
+
+              // 경도 정규화 및 최단 거리 계산
+              const lonDiff = longitudeDifference(prev.lon, curr.lon);
+
+              const interpolated = {
+                t: prev.t + Math.floor(frameDiff * t),
+                lat: prev.lat + (curr.lat - prev.lat) * t,
+                lon: normalizeLongitude(prev.lon + lonDiff * t),
+                alt: prev.alt + (curr.alt - prev.alt) * t,
+                p: prev.p + (curr.p - prev.p) * t,
+                r: prev.r + (curr.r - prev.r) * t,
+                h: prev.h + (curr.h - prev.h) * t,
+                spd: prev.spd ? prev.spd + ((curr.spd || 0) - prev.spd) * t : 0
+              };
+              insertedPoints.push(interpolated);
+            }
+
+            // 한 번에 모든 중간점 삽입
+            interpolatedData.splice(i, 0, ...insertedPoints);
+            i += insertedPoints.length;
+          }
+        }
+
+        console.log(`경로 부드럽게 처리 완료: ${validFlightData.length} → ${interpolatedData.length}개 지점`);
+
+        // 7.5. Vertical Speed 계산 (고도 변화율, feet per minute)
+        for (let i = 0; i < interpolatedData.length; i++) {
+          if (i === 0) {
+            interpolatedData[i].vs = 0;  // 첫 프레임은 0
+          } else {
+            const prevData = interpolatedData[i - 1];
+            const currData = interpolatedData[i];
+            const timeDiff = currData.t - prevData.t;  // 초 단위
+
+            if (timeDiff > 0) {
+              const altDiff = currData.alt - prevData.alt;  // feet
+              interpolatedData[i].vs = (altDiff / timeDiff) * 60;  // feet per minute
+            } else {
+              interpolatedData[i].vs = interpolatedData[i - 1].vs || 0;
+            }
+          }
+        }
+        console.log('✓ Vertical Speed 계산 완료');
+
+        // 8. 위치 및 자세 속성 정의
+        const positionProperty = new Cesium.SampledPositionProperty();
+        const orientationProperty = new Cesium.SampledProperty(Cesium.Quaternion);
+
+        // Phase 1: 보간 설정 (안정적인 렌더링을 위해 degree 2 사용)
+        // 중복 위치 필터링과 함께 작동하여 부드러운 궤적 생성
+        positionProperty.setInterpolationOptions({
+          interpolationDegree: 2,  // 안정적인 보간 (degree 5는 정지 데이터에서 오류 발생)
+          interpolationAlgorithm: Cesium.HermitePolynomialApproximation
+        });
+        // Forward/Backward extrapolation 설정
+        positionProperty.forwardExtrapolationType = Cesium.ExtrapolationType.HOLD;
+        positionProperty.backwardExtrapolationType = Cesium.ExtrapolationType.HOLD;
+
+        // Quaternion Slerp 보간 (부드러운 자세 회전)
+        orientationProperty.setInterpolationOptions({
+          interpolationDegree: 1,  // Slerp는 선형(1차)
+          interpolationAlgorithm: Cesium.LinearApproximation  // Quaternion은 자동 Slerp
+        });
+
+        console.log('✓ Phase 1 보간 설정: Hermite degree 5 + Extrapolation');
+
+        interpolatedData.forEach((data) => {
+          const time = Cesium.JulianDate.addSeconds(start, data.t, new Cesium.JulianDate());
+
+          // 위치: 위도, 경도, 고도(Feet -> Meters 변환)
+          const position = Cesium.Cartesian3.fromDegrees(data.lon, data.lat, data.alt * 0.3048);
+          positionProperty.addSample(time, position);
+
+          // 자세: 항공 데이터 → Cesium 좌표계 변환
+          //
+          // 항공 데이터:
+          //   - Heading: 0° = 북쪽, 시계방향 증가 (항공 표준)
+          //   - Pitch: 양수 = 기수 위로 (항공 표준)
+          //   - Roll: 양수 = 우측 날개 아래로 (항공 표준)
+          //
+          // Cesium 좌표계 (ENU - East-North-Up):
+          //   - Heading: 0° = 북쪽, 시계방향 증가
+          //   - Pitch: 양수 = 위로
+          //   - Roll: 양수 = 시계방향 (진행 방향 기준)
+          //
+          // GLTF 모델 방향 보정:
+          //   - 대부분의 항공기 모델은 X축이 기수 방향
+          //   - Cesium의 기본 방향은 Y축이 북쪽
+          //   - 따라서 -90° 회전 필요
+
+          const heading = Cesium.Math.toRadians(data.h);        // 자북 기준 방위각
+          const pitch = Cesium.Math.toRadians(data.p);          // 피치 (상승/하강)
+          const roll = Cesium.Math.toRadians(data.r);           // 롤 (좌우 기울기)
+
+          // 모델 축 보정 회전 (사용자 설정 가능)
+          const modelOffset = Cesium.Math.toRadians(globalHeadingOffset);
+
+          const hpRoll = new Cesium.HeadingPitchRoll(
+            heading + modelOffset,  // Heading + 모델 보정
+            pitch,                  // Pitch (변환 없음)
+            roll                    // Roll (변환 없음)
+          );
+
+          // ENU 좌표계 기준 Quaternion 생성 (위치 기준 로컬 좌표계)
+          const orientation = Cesium.Transforms.headingPitchRollQuaternion(position, hpRoll);
+          orientationProperty.addSample(time, orientation);
+        });
+
+        // 9. 항공기 엔티티 생성
+        const entityConfig = {
+          availability: new Cesium.TimeIntervalCollection([
+            new Cesium.TimeInterval({ start: start, stop: stop })
+          ]),
+          position: positionProperty,
+          orientation: orientationProperty,
+          // 비행 궤적 표시 (청록색)
+          path: {
+            resolution: 1,
+            material: new Cesium.PolylineGlowMaterialProperty({
+              glowPower: 0.3,
+              color: Cesium.Color.CYAN,
+            }),
+            width: 8,
+            leadTime: 0,
+            trailTime: 100000,
+          },
+          // 3D 모델 없을 때 점 표시
+          point: {
+            pixelSize: 10,
+            color: Cesium.Color.YELLOW,
+            outlineColor: Cesium.Color.BLACK,
+            outlineWidth: 2,
+          },
+        };
+
+        // 3D 모델 추가 시도
+        try {
+          entityConfig.model = {
+            uri: '3d_model/atr72/scene.gltf',
+            scale: 50.0,  // ATR 72-600 실제 크기 기준 (약 27m 길이)
+            // minimumPixelSize 제거 - 줌에 따라 자연스럽게 크기 조정
+          };
+          console.log('3D 모델 로드 시도...');
+        } catch (e) {
+          console.warn('3D 모델을 로드할 수 없습니다. 점으로 표시됩니다.');
+        }
+
+        const aircraftEntity = viewer.entities.add(entityConfig);
+
+        // ========== Phase 1: 공간 참조 기능 ==========
+
+        // 9.1. 수직 투영선 (Vertical Projection Line) - 기체에서 지면까지
+        const verticalLineEntity = viewer.entities.add({
+          name: 'Vertical Projection Line',
+          polyline: {
+            positions: new Cesium.CallbackProperty(function(time, result) {
+              const aircraftPos = positionProperty.getValue(time);
+              if (!aircraftPos) return [];
+
+              // 기체 위치의 위경도 추출
+              const cartographic = Cesium.Cartographic.fromCartesian(aircraftPos);
+              const lon = Cesium.Math.toDegrees(cartographic.longitude);
+              const lat = Cesium.Math.toDegrees(cartographic.latitude);
+              const alt = cartographic.height;
+
+              // 지면 위치 (고도 0, 또는 terrain height)
+              const groundPos = Cesium.Cartesian3.fromDegrees(lon, lat, 0);
+
+              return [aircraftPos, groundPos];
+            }, false),
+            width: 3,
+            material: new Cesium.PolylineDashMaterialProperty({
+              color: Cesium.Color.YELLOW.withAlpha(0.7),
+              dashLength: 20.0,
+            }),
+          },
+        });
+        console.log('✓ 수직 투영선 추가 완료');
+
+        // 9.2. 벡터 가이드 (Heading vs Track Divergence)
+        // Heading: 기수 방향, Track: 실제 이동 방향
+        const headingVectorEntity = viewer.entities.add({
+          name: 'Heading Vector',
+          polyline: {
+            positions: new Cesium.CallbackProperty(function(time, result) {
+              const aircraftPos = positionProperty.getValue(time);
+              const orientation = orientationProperty.getValue(time);
+              if (!aircraftPos || !orientation) return [];
+
+              // 기체 위치의 위경도 및 고도
+              const cartographic = Cesium.Cartographic.fromCartesian(aircraftPos);
+              const lon = Cesium.Math.toDegrees(cartographic.longitude);
+              const lat = Cesium.Math.toDegrees(cartographic.latitude);
+              const alt = cartographic.height;
+
+              // Quaternion에서 Heading 추출
+              const hpr = Cesium.HeadingPitchRoll.fromQuaternion(orientation);
+              const headingDeg = Cesium.Math.toDegrees(hpr.heading);
+
+              // Heading 방향으로 500m 앞 지점 계산
+              const vectorLength = 500; // meters
+              const endLon = lon + (vectorLength / 111320) * Math.sin(Cesium.Math.toRadians(headingDeg)) / Math.cos(Cesium.Math.toRadians(lat));
+              const endLat = lat + (vectorLength / 110540) * Math.cos(Cesium.Math.toRadians(headingDeg));
+
+              const endPos = Cesium.Cartesian3.fromDegrees(endLon, endLat, alt);
+
+              return [aircraftPos, endPos];
+            }, false),
+            width: 4,
+            material: new Cesium.PolylineArrowMaterialProperty(Cesium.Color.CYAN.withAlpha(0.8)),
+          },
+        });
+        console.log('✓ Heading 벡터 가이드 추가 완료');
+
+        // 9.3. Track 벡터 (실제 이동 방향) - 다음 프레임 방향으로 표시
+        const trackVectorEntity = viewer.entities.add({
+          name: 'Track Vector',
+          polyline: {
+            positions: new Cesium.CallbackProperty(function(time, result) {
+              const currentPos = positionProperty.getValue(time);
+              if (!currentPos) return [];
+
+              // 1초 후 위치 계산
+              const futureTime = Cesium.JulianDate.addSeconds(time, 1.0, new Cesium.JulianDate());
+              const futurePos = positionProperty.getValue(futureTime);
+              if (!futurePos) return [];
+
+              // 현재 위치에서 미래 위치로의 벡터 (Track)
+              const direction = Cesium.Cartesian3.subtract(futurePos, currentPos, new Cesium.Cartesian3());
+              Cesium.Cartesian3.normalize(direction, direction);
+
+              // Track 방향으로 500m 연장
+              const scaledDirection = Cesium.Cartesian3.multiplyByScalar(direction, 500, new Cesium.Cartesian3());
+              const endPos = Cesium.Cartesian3.add(currentPos, scaledDirection, new Cesium.Cartesian3());
+
+              return [currentPos, endPos];
+            }, false),
+            width: 4,
+            material: new Cesium.PolylineArrowMaterialProperty(Cesium.Color.MAGENTA.withAlpha(0.8)),
+          },
+        });
+        console.log('✓ Track 벡터 가이드 추가 완료');
+
+        // 10. 고도 프로파일 시각화 (오렌지색 전체 경로)
+        const altitudePositions = interpolatedData.map(data =>
+          Cesium.Cartesian3.fromDegrees(data.lon, data.lat, data.alt * 0.3048)
+        );
+
+        if (altitudePositions.length > 0) {
+          viewer.entities.add({
+            polyline: {
+              positions: altitudePositions,
+              width: 8,
+              arcType: Cesium.ArcType.GEODESIC,  // 대권 항로 (지구 곡률 반영)
+              material: new Cesium.PolylineGlowMaterialProperty({
+                glowPower: 0.15,
+                color: Cesium.Color.ORANGE.withAlpha(0.8),
+              }),
+              clampToGround: false,
+            },
+          });
+          console.log(`고도 경로 추가: ${altitudePositions.length}개 지점`);
+        }
+
+        // 11. 초기 카메라를 비행 데이터 중심으로 설정
+        const firstValidPoint = validFlightData[0];
+        viewer.camera.setView({
+          destination: Cesium.Cartesian3.fromDegrees(
+            firstValidPoint.lon,
+            firstValidPoint.lat,
+            50000
+          ),
+          orientation: {
+            heading: Cesium.Math.toRadians(0),
+            pitch: Cesium.Math.toRadians(-70),
+            roll: 0.0
+          }
+        });
+
+        console.log(`카메라 위치: 비행 데이터 시작점 상공 50km (${firstValidPoint.lat.toFixed(2)}, ${firstValidPoint.lon.toFixed(2)})`);
+
+        // 12. 차트 데이터 준비 (원본 유효 데이터 사용)
+        const timeLabels = validFlightData.map(d => d.t);
+        const altitudeData = validFlightData.map(d => d.alt);
+        const speedData = validFlightData.map(d => d.spd || 0);
+
+        // Phase 2: 제어면 데이터 준비
+        const aileronData = validFlightData.map(d => d.aileron || 0);
+        const elevatorData = validFlightData.map(d => d.elevator || 0);
+        const rudderData = validFlightData.map(d => d.rudder || 0);
+        const flapsData = validFlightData.map(d => ((d.flap_lh || 0) + (d.flap_rh || 0)) / 2);
+
+        // 고도 차트
+        const altCtx = document.getElementById('altitudeChart').getContext('2d');
+        const altChart = new Chart(altCtx, {
+          type: 'line',
+          data: {
+            labels: timeLabels,
+            datasets: [{
+              label: 'Altitude (ft)',
+              data: altitudeData,
+              borderColor: 'rgb(255, 165, 0)',
+              backgroundColor: 'rgba(255, 165, 0, 0.1)',
+              borderWidth: 2,
+              tension: 0.4,
+              pointRadius: 0,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => `Frame: ${items[0].label}`,
+                  label: (item) => `${item.parsed.y.toFixed(0)} ft`
+                }
+              }
+            },
+            scales: {
+              x: {
+                display: true,
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                ticks: { color: 'white', maxTicksLimit: 10 }
+              },
+              y: {
+                display: true,
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                ticks: { color: 'white' }
+              }
+            },
+            animation: false
+          }
+        });
+
+        // 속도 차트
+        const spdCtx = document.getElementById('speedChart').getContext('2d');
+        const spdChart = new Chart(spdCtx, {
+          type: 'line',
+          data: {
+            labels: timeLabels,
+            datasets: [{
+              label: 'Airspeed (kts)',
+              data: speedData,
+              borderColor: 'rgb(0, 255, 255)',
+              backgroundColor: 'rgba(0, 255, 255, 0.1)',
+              borderWidth: 2,
+              tension: 0.4,
+              pointRadius: 0,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => `Frame: ${items[0].label}`,
+                  label: (item) => `${item.parsed.y.toFixed(1)} kts`
+                }
+              }
+            },
+            scales: {
+              x: {
+                display: true,
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                ticks: { color: 'white', maxTicksLimit: 10 }
+              },
+              y: {
+                display: true,
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                ticks: { color: 'white' }
+              }
+            },
+            animation: false
+          }
+        });
+
+        // Phase 2: 제어면 차트
+        const csCtx = document.getElementById('controlSurfaceChart').getContext('2d');
+        const csChart = new Chart(csCtx, {
+          type: 'line',
+          data: {
+            labels: timeLabels,
+            datasets: [
+              {
+                label: 'Aileron (°)',
+                data: aileronData,
+                borderColor: '#ff6b35',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                tension: 0.3
+              },
+              {
+                label: 'Elevator (°)',
+                data: elevatorData,
+                borderColor: '#00ff9f',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                tension: 0.3
+              },
+              {
+                label: 'Rudder (°)',
+                data: rudderData,
+                borderColor: '#9b59b6',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                tension: 0.3
+              },
+              {
+                label: 'Flaps (°)',
+                data: flapsData,
+                borderColor: '#f1c40f',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                tension: 0.3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top',
+                labels: {
+                  color: 'white',
+                  font: { size: 9 },
+                  boxWidth: 12
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  title: (items) => `Frame: ${items[0].label}`,
+                  label: (item) => `${item.dataset.label}: ${item.parsed.y.toFixed(2)}°`
+                }
+              }
+            },
+            scales: {
+              x: {
+                display: false,
+                grid: { color: 'rgba(255,255,255,0.1)' }
+              },
+              y: {
+                display: true,
+                title: {
+                  display: true,
+                  text: 'Deflection (°)',
+                  color: 'white',
+                  font: { size: 10 }
+                },
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                ticks: { color: 'white', font: { size: 9 } }
+              }
+            },
+            animation: false
+          }
+        });
+
+        console.log('차트 생성 완료 (altitude, speed, control surfaces)');
+
+        // 13. Cesium 타임라인과 차트 동기화
+        const currentPositionPlugin = {
+          id: 'currentPosition',
+          afterDatasetsDraw(chart, args, options) {
+            const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+
+            if (options.currentIndex !== undefined && options.currentIndex >= 0) {
+              const xPos = x.getPixelForValue(options.currentIndex);
+
+              // 수직선 그리기
+              ctx.save();
+              ctx.beginPath();
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+              ctx.lineWidth = 2;
+              ctx.setLineDash([5, 5]);
+              ctx.moveTo(xPos, top);
+              ctx.lineTo(xPos, bottom);
+              ctx.stroke();
+              ctx.restore();
+
+              // 현재 값에 점 표시
+              const dataset = chart.data.datasets[0];
+              const yValue = dataset.data[options.currentIndex];
+              if (yValue !== undefined) {
+                const yPos = y.getPixelForValue(yValue);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(xPos, yPos, 6, 0, 2 * Math.PI);
+                ctx.fillStyle = 'white';
+                ctx.fill();
+                ctx.strokeStyle = dataset.borderColor;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          }
+        };
+
+        // 플러그인 등록
+        Chart.register(currentPositionPlugin);
+
+        // 차트에 플러그인 옵션 추가
+        altChart.options.plugins.currentPosition = { currentIndex: -1 };
+        spdChart.options.plugins.currentPosition = { currentIndex: -1 };
+        csChart.options.plugins.currentPosition = { currentIndex: -1 };
+
+        // ===== Phase 2: Initialize Three.js Renderer =====
+        const threejsContainer = document.getElementById('threejsContainer');
+
+        if (threejsContainer) {
+          threejsRenderer = new ThreeJSRenderer(threejsContainer);
+          console.log('✓ Three.js renderer initialized');
+        } else {
+          console.warn('⚠ threejsContainer not found, Three.js disabled');
+        }
+
+        // Phase 2: Initialize PFD Renderer
+        let pfdRenderer = null;
+        const pfdCanvas = document.getElementById('pfdCanvas');
+        if (pfdCanvas) {
+          pfdRenderer = new PFDRenderer('pfdCanvas');
+          console.log('✓ PFD renderer initialized');
+        } else {
+          console.warn('⚠ pfdCanvas not found, PFD disabled');
+        }
+
+        // ===== Connect PlaybackController =====
+
+        // Set charts in controller
+        playbackController.setCharts({
+          altitude: altChart,
+          speed: spdChart,
+          controlSurface: csChart  // Phase 2
+        });
+
+        // Set total frames
+        playbackController.setTotalFrames(validFlightData.length);
+
+        // Set start time
+        playbackController.setStartTime(start);
+
+        // Phase 2: Set flight data for control surfaces
+        playbackController.setFlightData(validFlightData);
+
+        // Phase 2: Set PFD renderer
+        if (pfdRenderer) {
+          playbackController.setPFDRenderer(pfdRenderer);
+        }
+
+        console.log('✓ PlaybackController initialized with charts');
+        console.log(`✓ Total frames: ${validFlightData.length}`);
+        console.log('✓ 준비 완료. 재생 컨트롤을 사용하여 비행을 확인하세요.');
+        console.log('  - Space: Play/Pause');
+        console.log('  - ←/→: Step frames');
+        console.log('  - 1-5: Speed presets');
+
+      } catch (error) {
+        console.error('데이터를 불러오는 중 오류 발생:', error);
+        console.error('에러 상세:', error.message, error.stack);
+
+        const errorMsg = `
+비행 데이터 로드 실패!
+
+오류 메시지: ${error.message}
+
+확인 사항:
+1. RE_atr_official.json 파일이 cesium_view.html과 같은 폴더에 있는지 확인
+   (parse_atr_official.py를 실행하여 생성)
+2. 웹 서버가 실행 중인지 확인 (http://localhost:8000)
+3. 브라우저 콘솔(F12)에서 자세한 오류 확인
+
+현재 URL: ${window.location.href}
+        `;
+
+        alert(errorMsg);
+      }
+    }
+
+    // 페이지 로드 시 자동 실행
+    loadFlightData();
+
+    // ===== 60 FPS Render Loop =====
+    function animate() {
+      playbackController.update();
+
+      // Phase 2: Render Three.js scene
+      if (threejsRenderer) {
+        threejsRenderer.render();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Start animation loop
+    requestAnimationFrame(animate);
+
+    // ===== UI Event Listeners =====
+
+    // Toggle Controls Button
+    document.getElementById('toggleControlsBtn').addEventListener('click', () => {
+      const panel = document.getElementById('playbackPanel');
+      panel.classList.toggle('collapsed');
+      const btn = document.getElementById('toggleControlsBtn');
+      btn.textContent = panel.classList.contains('collapsed') ? '☰ Show Controls' : '✕ Hide Controls';
+    });
+
+    // Transport Controls
+    document.getElementById('playPause').addEventListener('click', () => {
+      playbackController.toggle();
+    });
+
+    document.getElementById('stepBackward10').addEventListener('click', () => {
+      playbackController.step(-10);
+    });
+
+    document.getElementById('stepBackward1').addEventListener('click', () => {
+      playbackController.step(-1);
+    });
+
+    document.getElementById('stepForward1').addEventListener('click', () => {
+      playbackController.step(1);
+    });
+
+    document.getElementById('stepForward10').addEventListener('click', () => {
+      playbackController.step(10);
+    });
+
+    // Timeline Scrubber
+    document.getElementById('timelineScrubber').addEventListener('input', (e) => {
+      playbackController.seek(parseInt(e.target.value));
+    });
+
+    // Speed Controls
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const speed = parseFloat(btn.dataset.speed);
+        playbackController.setSpeed(speed);
+      });
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Ignore if typing in input fields
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        return;
+      }
+
+      switch(e.key) {
+        case ' ': // Space - Play/Pause
+          e.preventDefault();
+          playbackController.toggle();
+          break;
+
+        case 'ArrowLeft': // Left Arrow
+          e.preventDefault();
+          if (e.shiftKey) {
+            playbackController.step(-10); // Shift+Left: -10 frames
+          } else {
+            playbackController.step(-1);  // Left: -1 frame
+          }
+          break;
+
+        case 'ArrowRight': // Right Arrow
+          e.preventDefault();
+          if (e.shiftKey) {
+            playbackController.step(10);  // Shift+Right: +10 frames
+          } else {
+            playbackController.step(1);   // Right: +1 frame
+          }
+          break;
+
+        case 'Home': // Home - Jump to start
+          e.preventDefault();
+          playbackController.seek(0);
+          break;
+
+        case 'End': // End - Jump to end
+          e.preventDefault();
+          playbackController.seek(playbackController.totalFrames - 1);
+          break;
+
+        case '1': // Speed presets
+          playbackController.setSpeed(0.5);
+          break;
+        case '2':
+          playbackController.setSpeed(1);
+          break;
+        case '3':
+          playbackController.setSpeed(2);
+          break;
+        case '4':
+          playbackController.setSpeed(4);
+          break;
+        case '5':
+          playbackController.setSpeed(8);
+          break;
+      }
+    });
+
+    console.log('✓ Playback controls initialized');
+  </script>
+</body>
+</html>

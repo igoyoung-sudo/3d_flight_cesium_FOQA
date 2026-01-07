@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>HL5264 Flight Data Analysis</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+      color: #e0e0e0;
+      overflow: hidden;
+    }
+
+    #container {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Left Panel - Controls */
+    #leftPanel {
+      width: 350px;
+      background: rgba(30, 30, 30, 0.95);
+      border-right: 1px solid rgba(79, 195, 247, 0.3);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #header {
+      padding: 20px;
+      background: linear-gradient(135deg, #0288d1 0%, #4fc3f7 100%);
+      color: white;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    #header h1 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    #header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    #controls {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+
+    .control-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #4fc3f7;
+      font-weight: bold;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      background: #2d2d2d;
+      border: 1px solid #444;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #4fc3f7;
+      box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.1);
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #0288d1 0%, #4fc3f7 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 195, 247, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #selectedParams {
+      margin-top: 15px;
+      padding: 12px;
+      background: rgba(79, 195, 247, 0.1);
+      border: 1px solid rgba(79, 195, 247, 0.3);
+      border-radius: 6px;
+      min-height: 60px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .param-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 3px;
+      background: #0288d1;
+      color: white;
+      border-radius: 15px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .param-tag:hover {
+      background: #f44336;
+      transform: scale(1.05);
+    }
+
+    #stats {
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(79, 195, 247, 0.3);
+      font-size: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-label {
+      color: #aaa;
+    }
+
+    .stat-value {
+      color: #4fc3f7;
+      font-weight: bold;
+    }
+
+    /* Right Panel - Charts */
+    #rightPanel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .chart-container {
+      margin-bottom: 20px;
+      padding: 20px;
+      background: rgba(42, 42, 42, 0.8);
+      border-radius: 8px;
+      border: 1px solid rgba(79, 195, 247, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .chart-title {
+      color: #4fc3f7;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(79, 195, 247, 0.3);
+    }
+
+    canvas {
+      max-height: 400px;
+    }
+
+    #noDataMessage {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+      font-size: 18px;
+    }
+
+    #noDataMessage .icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(79, 195, 247, 0.5);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 195, 247, 0.8);
+    }
+
+    #searchBox {
+      margin-bottom: 10px;
+    }
+
+    #parameterList {
+      max-height: 300px;
+      overflow-y: auto;
+      background: #2d2d2d;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 5px;
+    }
+
+    #parameterList option {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    #parameterList option:hover {
+      background: #4fc3f7;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <!-- Left Panel -->
+    <div id="leftPanel">
+      <div id="header">
+        <h1>Flight Data Analysis</h1>
+        <p>ATR 72-600 HL5264</p>
+      </div>
+
+      <div id="controls">
+        <div class="control-group">
+          <label>Data Source</label>
+          <select id="fileSelect">
+            <option value="HL5264_REC00019_chart.json" selected>REC00019 (2003-07-14, 20m39s)</option>
+            <option value="HL5264_REC00020_chart.json">REC00020 (2008-05-15, 6m20s)</option>
+            <option value="Flight_RE_Combined_chart.json">RE.DAT (2008-05-15, 6m20s)</option>
+          </select>
+          <button id="loadDataBtn" style="margin-top: 10px;">Load Data</button>
+        </div>
+
+        <div class="control-group">
+          <label>Search Parameters</label>
+          <input type="text" id="searchBox" placeholder="Type to search parameters...">
+        </div>
+
+        <div class="control-group">
+          <label>Available Parameters (<span id="paramCount">0</span>)</label>
+          <select id="parameterList" size="10" multiple>
+            <option disabled>Load data first...</option>
+          </select>
+          <button id="addParamBtn" style="margin-top: 10px;">Add to Chart</button>
+        </div>
+
+        <div class="control-group">
+          <label>Selected Parameters</label>
+          <div id="selectedParams">
+            <small style="color: #666;">No parameters selected</small>
+          </div>
+          <button id="clearBtn" style="margin-top: 10px; background: linear-gradient(135deg, #f44336 0%, #e57373 100%);">Clear All</button>
+        </div>
+
+        <div class="control-group">
+          <button id="plotBtn">Plot Charts</button>
+        </div>
+      </div>
+
+      <div id="stats">
+        <div class="stat-row">
+          <span class="stat-label">Status:</span>
+          <span class="stat-value" id="statusText">Ready</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Data Points:</span>
+          <span class="stat-value" id="dataPoints">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Duration:</span>
+          <span class="stat-value" id="duration">-</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Charts:</span>
+          <span class="stat-value" id="chartCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div id="rightPanel">
+      <div id="noDataMessage">
+        <div class="icon">📊</div>
+        <div>Select parameters from the left panel and click "Plot Charts" to visualize flight data</div>
+      </div>
+      <div id="chartsContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    let flightData = null;
+    let availableParams = [];
+    let selectedParams = new Set();
+    let charts = {};
+
+    // DOM Elements
+    const fileSelect = document.getElementById('fileSelect');
+    const loadDataBtn = document.getElementById('loadDataBtn');
+    const searchBox = document.getElementById('searchBox');
+    const parameterList = document.getElementById('parameterList');
+    const addParamBtn = document.getElementById('addParamBtn');
+    const selectedParamsDiv = document.getElementById('selectedParams');
+    const clearBtn = document.getElementById('clearBtn');
+    const plotBtn = document.getElementById('plotBtn');
+    const chartsContainer = document.getElementById('chartsContainer');
+    const noDataMessage = document.getElementById('noDataMessage');
+    const statusText = document.getElementById('statusText');
+    const dataPoints = document.getElementById('dataPoints');
+    const duration = document.getElementById('duration');
+    const chartCount = document.getElementById('chartCount');
+    const paramCount = document.getElementById('paramCount');
+
+    // Load flight data
+    async function loadFlightData() {
+      const filename = fileSelect.value;
+      statusText.textContent = 'Loading...';
+      statusText.style.color = '#ffeb3b';
+
+      try {
+        const response = await fetch(filename);
+        if (!response.ok) throw new Error('Failed to load file');
+
+        flightData = await response.json();
+
+        if (!flightData || flightData.length === 0) {
+          throw new Error('No data in file');
+        }
+
+        // Extract available parameters
+        availableParams = Object.keys(flightData[0]).filter(key =>
+          key !== 'frame' && key !== 'time' && key !== 'timestamp'
+        ).sort();
+
+        updateParameterList();
+
+        // Update stats
+        dataPoints.textContent = flightData.length;
+        const durationSec = flightData[flightData.length - 1].time - flightData[0].time;
+        duration.textContent = `${Math.floor(durationSec / 60)}m ${Math.floor(durationSec % 60)}s`;
+        paramCount.textContent = availableParams.length;
+
+        statusText.textContent = 'Loaded';
+        statusText.style.color = '#4caf50';
+
+      } catch (error) {
+        console.error('Error loading data:', error);
+        statusText.textContent = 'Error';
+        statusText.style.color = '#f44336';
+        alert('Failed to load data: ' + error.message);
+      }
+    }
+
+    function updateParameterList(filter = '') {
+      parameterList.innerHTML = '';
+
+      const filtered = availableParams.filter(param =>
+        param.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      filtered.forEach(param => {
+        const option = document.createElement('option');
+        option.value = param;
+        option.textContent = param;
+        option.style.fontSize = '12px';
+        parameterList.appendChild(option);
+      });
+
+      if (filtered.length === 0) {
+        const option = document.createElement('option');
+        option.textContent = 'No matching parameters';
+        option.disabled = true;
+        parameterList.appendChild(option);
+      }
+    }
+
+    function addParameter() {
+      const selected = Array.from(parameterList.selectedOptions).map(opt => opt.value);
+      selected.forEach(param => selectedParams.add(param));
+      updateSelectedParamsDisplay();
+    }
+
+    function removeParameter(param) {
+      selectedParams.delete(param);
+      updateSelectedParamsDisplay();
+    }
+
+    function updateSelectedParamsDisplay() {
+      if (selectedParams.size === 0) {
+        selectedParamsDiv.innerHTML = '<small style="color: #666;">No parameters selected</small>';
+        return;
+      }
+
+      selectedParamsDiv.innerHTML = '';
+      selectedParams.forEach(param => {
+        const tag = document.createElement('div');
+        tag.className = 'param-tag';
+        tag.textContent = param;
+        tag.title = 'Click to remove';
+        tag.onclick = () => removeParameter(param);
+        selectedParamsDiv.appendChild(tag);
+      });
+    }
+
+    function plotCharts() {
+      if (!flightData) {
+        alert('Please load data first!');
+        return;
+      }
+
+      if (selectedParams.size === 0) {
+        alert('Please select at least one parameter!');
+        return;
+      }
+
+      // Clear existing charts
+      Object.values(charts).forEach(chart => chart.destroy());
+      charts = {};
+      chartsContainer.innerHTML = '';
+      noDataMessage.style.display = 'none';
+
+      // Create chart for each selected parameter
+      selectedParams.forEach(param => {
+        createChart(param);
+      });
+
+      chartCount.textContent = selectedParams.size;
+    }
+
+    function createChart(paramName) {
+      // Extract data - use timestamp for X axis
+      const timeData = flightData.map(d => d.timestamp || `${Math.floor(d.time / 60)}:${Math.floor(d.time % 60).toString().padStart(2, '0')}`);
+      const paramData = flightData.map(d => {
+        const val = d[paramName];
+        return (val !== null && val !== undefined && val !== '') ? parseFloat(val) : null;
+      });
+
+      // Filter out invalid values (like 5759 for attitude)
+      const validIndices = [];
+      const validTimeData = [];
+      const validParamData = [];
+
+      paramData.forEach((val, idx) => {
+        if (val !== null && !isNaN(val)) {
+          // Check for invalid markers (5600-5800 range)
+          if (!(val > 5600 && val < 5800)) {
+            validIndices.push(idx);
+            validTimeData.push(timeData[idx]);
+            validParamData.push(val);
+          }
+        }
+      });
+
+      if (validParamData.length === 0) {
+        console.warn(`No valid data for parameter: ${paramName}`);
+        return;
+      }
+
+      // Create container
+      const container = document.createElement('div');
+      container.className = 'chart-container';
+      container.innerHTML = `
+        <div class="chart-title">${paramName}</div>
+        <canvas id="chart_${paramName.replace(/[^a-zA-Z0-9]/g, '_')}"></canvas>
+      `;
+      chartsContainer.appendChild(container);
+
+      // Create chart
+      const ctx = container.querySelector('canvas').getContext('2d');
+      charts[paramName] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: validTimeData,
+          datasets: [{
+            label: paramName,
+            data: validParamData,
+            borderColor: '#4fc3f7',
+            backgroundColor: 'rgba(79, 195, 247, 0.1)',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          aspectRatio: 3,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                title: (items) => {
+                  const timeLabel = items[0].label;
+                  return `UTC Time: ${timeLabel}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'category',
+              title: {
+                display: true,
+                text: 'UTC Time (HH:MM:SS)',
+                color: '#aaa'
+              },
+              ticks: {
+                color: '#aaa',
+                maxTicksLimit: 15,
+                autoSkip: true,
+                autoSkipPadding: 20
+              },
+              grid: {
+                color: 'rgba(255, 255, 255, 0.05)'
+              }
+            },
+            y: {
+              title: {
+                display: true,
+                text: paramName,
+                color: '#aaa'
+              },
+              ticks: {
+                color: '#aaa'
+              },
+              grid: {
+                color: 'rgba(255, 255, 255, 0.05)'
+              }
+            }
+          },
+          interaction: {
+            mode: 'nearest',
+            axis: 'x',
+            intersect: false
+          }
+        }
+      });
+    }
+
+    // Event listeners
+    loadDataBtn.addEventListener('click', loadFlightData);
+    addParamBtn.addEventListener('click', addParameter);
+    clearBtn.addEventListener('click', () => {
+      selectedParams.clear();
+      updateSelectedParamsDisplay();
+    });
+    plotBtn.addEventListener('click', plotCharts);
+
+    searchBox.addEventListener('input', (e) => {
+      updateParameterList(e.target.value);
+    });
+
+    // Double-click to add parameter
+    parameterList.addEventListener('dblclick', addParameter);
+
+    // Auto-load on page load
+    window.addEventListener('load', () => {
+      loadFlightData();
+    });
+  </script>
+</body>
+</html>

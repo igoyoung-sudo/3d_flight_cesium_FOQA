@@ -1,0 +1,9432 @@
+{
+  "UTC Fine 1 (LSB)": {
+    "type": "BNR",
+    "word": 703,
+    "msb": 8,
+    "lsb": 1,
+    "range": "0 to 0.000243 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 3
+  },
+  "UTC Fine 1 (MSB)": {
+    "type": "BNR",
+    "word": 191,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 1 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 4
+  },
+  "UTC Fine 2 (LSB)": {
+    "type": "BNR",
+    "word": 959,
+    "msb": 8,
+    "lsb": 1,
+    "range": "0 to 0.000243 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 5
+  },
+  "UTC Fine 2 (MSB)": {
+    "type": "BNR",
+    "word": 447,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 1 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 6
+  },
+  "UTC FINE FRAC 1": {
+    "type": "BNR",
+    "word": 95,
+    "msb": 10,
+    "lsb": 1,
+    "range": "0 to 0.0000001 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 7
+  },
+  "UTC FINE FRAC 2": {
+    "type": "BNR",
+    "word": 102,
+    "msb": 10,
+    "lsb": 1,
+    "range": "0 to 0.0000001 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 8
+  },
+  "UTC HOUR 1": {
+    "type": "BNR",
+    "word": 611,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 23 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1306
+  },
+  "UTC HOUR 2": {
+    "type": "BNR",
+    "word": 611,
+    "msb": 10,
+    "lsb": 6,
+    "range": "0 to 23 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1307
+  },
+  "UTC MIN 1": {
+    "type": "BNR",
+    "word": 346,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 59 mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1308
+  },
+  "UTC MIN 2": {
+    "type": "BNR",
+    "word": 90,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 59 mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 12
+  },
+  "UTC SEC 1": {
+    "type": "BNR",
+    "word": 346,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 59 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1309
+  },
+  "UTC SEC 2": {
+    "type": "BNR",
+    "word": 90,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 59 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 14
+  },
+  "GMT (hours)": {
+    "type": "BNR",
+    "word": 129,
+    "msb": 7,
+    "lsb": 3,
+    "range": "0 to 23 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 15
+  },
+  "GMT (minutes)": {
+    "type": "BNR",
+    "word": 193,
+    "msb": 8,
+    "lsb": 3,
+    "range": "0 to 59 mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 16
+  },
+  "GMT (seconds)": {
+    "type": "BNR",
+    "word": 257,
+    "msb": 8,
+    "lsb": 3,
+    "range": "0 to 59 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 17
+  },
+  "Press Alt 1 fine": {
+    "type": "BNR",
+    "word": 549,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 63 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 18
+  },
+  "Press Alt 1 gross": {
+    "type": "BNR",
+    "word": 547,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-131072 to 131072 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1036
+  },
+  "Press Alt 2 fine": {
+    "type": "BNR",
+    "word": 613,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 63 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 20
+  },
+  "Press Alt 2 gross": {
+    "type": "BNR",
+    "word": 610,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-131072 to 131072 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 21
+  },
+  "Baro-corrected altitude (LSB)": {
+    "type": "BNR",
+    "word": 60,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 63 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 22
+  },
+  "Baro-corrected altitude (MSB)": {
+    "type": "BNR",
+    "word": 59,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-131072 to 131072 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 23
+  },
+  "CAS1 / IAS1": {
+    "type": "BNR",
+    "word": 674,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 1024 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 24
+  },
+  "CAS2 / IAS2": {
+    "type": "BNR",
+    "word": 677,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 1024 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 25
+  },
+  "True Airspeed 1 LSB": {
+    "type": "BNR",
+    "word": 617,
+    "msb": 3,
+    "lsb": 1,
+    "range": "0 to 0.5 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 26
+  },
+  "True Airspeed 1 MSB": {
+    "type": "BNR",
+    "word": 105,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 2048 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 27
+  },
+  "True Airspeed 2 LSB": {
+    "type": "BNR",
+    "word": 745,
+    "msb": 3,
+    "lsb": 1,
+    "range": "0 to 0.5 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 28
+  },
+  "True Airspeed 2 MSB": {
+    "type": "BNR",
+    "word": 233,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 2048 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 29
+  },
+  "Computed Airspeed LSB": {
+    "type": "BNR",
+    "word": 968,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 0.5 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1163
+  },
+  "Computed Airspeed MSB": {
+    "type": "BNR",
+    "word": 67,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-1024 to 1024 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 31
+  },
+  "Magnetic Heading 1": {
+    "type": "BNR",
+    "word": 24,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1417
+  },
+  "Magnetic Heading 2": {
+    "type": "BNR",
+    "word": 750,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1360
+  },
+  "True Heading 1 (provision)": {
+    "type": "BNR",
+    "word": 21,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 360 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 34
+  },
+  "True Heading 2 (provision)": {
+    "type": "BNR",
+    "word": 25,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 360 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 35
+  },
+  "Heading LSB (provision)": {
+    "type": "BNR",
+    "word": 82,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 0.08789 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 36
+  },
+  "Heading MSB (provision)": {
+    "type": "BNR",
+    "word": 575,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1254
+  },
+  "Body normal Acceleration 1": {
+    "type": "BNR",
+    "word": 28,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1304
+  },
+  "Body normal Acceleration 2": {
+    "type": "BNR",
+    "word": 7,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1305
+  },
+  "Body normal Acceleration (LLDC)": {
+    "type": "BNR",
+    "word": 39,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-3 to +6 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 41
+  },
+  "Acceleration Z LSB": {
+    "type": "BNR",
+    "word": 56,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 0.001953 G",
+    "rate": 8.0,
+    "subframe": "1 to 4",
+    "row": 42
+  },
+  "Acceleration Z MSB": {
+    "type": "BNR",
+    "word": 51,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1139
+  },
+  "Pitch Attitude 1": {
+    "type": "BNR",
+    "word": 42,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1277
+  },
+  "Pitch Attitude 2": {
+    "type": "BNR",
+    "word": 191,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1278
+  },
+  "Roll Attitude 1": {
+    "type": "BNR",
+    "word": 34,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1018
+  },
+  "Roll Attitude 2": {
+    "type": "BNR",
+    "word": 256,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1019
+  },
+  "VHF 1": {
+    "type": "",
+    "word": 125,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 48
+  },
+  "VHF 2": {
+    "type": "",
+    "word": 125,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 49
+  },
+  "VHF 3": {
+    "type": "",
+    "word": 125,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 50
+  },
+  "HF": {
+    "type": "",
+    "word": 125,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 51
+  },
+  "NH1": {
+    "type": "BNR",
+    "word": 355,
+    "msb": 12,
+    "lsb": 5,
+    "range": "0 to 255 % RPM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1016
+  },
+  "NH2": {
+    "type": "BNR",
+    "word": 358,
+    "msb": 12,
+    "lsb": 5,
+    "range": "0 to 255 % RPM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1017
+  },
+  "NL1": {
+    "type": "BNR",
+    "word": 79,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 110%",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 54
+  },
+  "NL2": {
+    "type": "BNR",
+    "word": 143,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 110%",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 55
+  },
+  "NL1 MSB": {
+    "type": "BNR",
+    "word": 858,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 120%",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1362
+  },
+  "NL1 LSB": {
+    "type": "BNR",
+    "word": 896,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 120%",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 57
+  },
+  "NL2 MSB": {
+    "type": "BNR",
+    "word": 32,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 120%",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 58
+  },
+  "NL2 LSB": {
+    "type": "BNR",
+    "word": 640,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 120%",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 59
+  },
+  "NP1": {
+    "type": "BNR",
+    "word": 700,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 143%",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1361
+  },
+  "NP2": {
+    "type": "BNR",
+    "word": 430,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 143%",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 61
+  },
+  "ENG mode 1 Left": {
+    "type": "",
+    "word": 125,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 62
+  },
+  "ENG mode 1 Right": {
+    "type": "",
+    "word": 125,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 63
+  },
+  "ENG mode 2 Left": {
+    "type": "",
+    "word": 125,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 64
+  },
+  "ENG mode 2 Right": {
+    "type": "",
+    "word": 125,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 65
+  },
+  "PLA1": {
+    "type": "BNR",
+    "word": 95,
+    "msb": 10,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1287
+  },
+  "PLA2": {
+    "type": "BNR",
+    "word": 351,
+    "msb": 10,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1288
+  },
+  "Flap Command 0\u00b0": {
+    "type": "",
+    "word": 127,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 68
+  },
+  "Flap Command 15\u00b0": {
+    "type": "",
+    "word": 629,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 69
+  },
+  "Flap Command 25\u00b0/28\u00b0": {
+    "type": "",
+    "word": 127,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 70
+  },
+  "Flap Command 33\u00b0": {
+    "type": "",
+    "word": 629,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 71
+  },
+  "FLAP RH POSITION [Trailing Edge]": {
+    "type": "BNR",
+    "word": 15,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-49 to 49 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 73
+  },
+  "LH Trailing Edge Flap": {
+    "type": "BNR",
+    "word": 203,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to +33 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 75
+  },
+  "Left Spoiler Position": {
+    "type": "",
+    "word": 448,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 76
+  },
+  "Right Spoiler Position": {
+    "type": "",
+    "word": 448,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 77
+  },
+  "TAT 1": {
+    "type": "BNR",
+    "word": 738,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-512 to 512 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 78
+  },
+  "TAT 2": {
+    "type": "BNR",
+    "word": 741,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-512 to 512 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 79
+  },
+  "Engaged Lateral Mode": {
+    "type": "",
+    "word": 917,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 81
+  },
+  "Engaged Vertical Mode": {
+    "type": "",
+    "word": 917,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 83
+  },
+  "AP/YD engagement": {
+    "type": "",
+    "word": 906,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1376
+  },
+  "Armed Lateral Mode": {
+    "type": "",
+    "word": 889,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 87
+  },
+  "Armed Vertical Mode": {
+    "type": "",
+    "word": 856,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1377
+  },
+  "Speed Hold Engagement": {
+    "type": "",
+    "word": 856,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1378
+  },
+  "Longitudinal Acceleration 1": {
+    "type": "BNR",
+    "word": 9,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1274
+  },
+  "Longitudinal Acceleration 2": {
+    "type": "BNR",
+    "word": 24,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1275
+  },
+  "Longitudinal Acceleration (LLDC)": {
+    "type": "BNR",
+    "word": 18,
+    "msb": 12,
+    "lsb": 3,
+    "range": "-1 to +1 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1276
+  },
+  "Acceleration X LSB": {
+    "type": "BNR",
+    "word": 252,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 0.001953 G",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 96
+  },
+  "Acceleration X MSB": {
+    "type": "BNR",
+    "word": 54,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1137
+  },
+  "Lateral Acceleration 1": {
+    "type": "BNR",
+    "word": 17,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1268
+  },
+  "Lateral Acceleration 2": {
+    "type": "BNR",
+    "word": 29,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1269
+  },
+  "Lateral Acceleration (LLDC)": {
+    "type": "BNR",
+    "word": 40,
+    "msb": 12,
+    "lsb": 3,
+    "range": "-1 to +1 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1270
+  },
+  "Acceleration Y LSB": {
+    "type": "BNR",
+    "word": 252,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 0.001953 G",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 102
+  },
+  "Acceleration Y MSB": {
+    "type": "BNR",
+    "word": 14,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 4 G",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 1138
+  },
+  "PITCH Surf. pos. LH": {
+    "type": "BNR",
+    "word": 23,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-23 to +13 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 104
+  },
+  "PITCH Surf. pos. RH": {
+    "type": "BNR",
+    "word": 19,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-23 to +13 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 105
+  },
+  "ROLL Surf. pos. LH": {
+    "type": "BNR",
+    "word": 30,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 14 to +14 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 106
+  },
+  "ROLL Surf. pos. RH": {
+    "type": "BNR",
+    "word": 27,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 14 to +14 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 107
+  },
+  "YAW Surface position": {
+    "type": "BNR",
+    "word": 36,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 30 to +30 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 108
+  },
+  "Pitch Trim Surface Position": {
+    "type": "BNR",
+    "word": 6,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-1.75 to +5.25 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 110
+  },
+  "Radio Altitude 1 LSB (BCD)": {
+    "type": "BCD",
+    "word": 337,
+    "msb": 8,
+    "lsb": 1,
+    "range": "0 to 9.9 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 111
+  },
+  "Radio Altitude 1 LSB (BNR)": {
+    "type": "BNR",
+    "word": 120,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 4 ft",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1279
+  },
+  "Radio Altitude 1 MSB (BCD)": {
+    "type": "BCD",
+    "word": 333,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 7990 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 113
+  },
+  "Radio Altitude 1 MSB (BNR)": {
+    "type": "BNR",
+    "word": 56,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8192 to 8188 ft",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1280
+  },
+  "Radio Altitude 2 LSB (BCD)": {
+    "type": "BCD",
+    "word": 345,
+    "msb": 8,
+    "lsb": 1,
+    "range": "0 to 9.9 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 115
+  },
+  "Radio Altitude 2 LSB (BNR)": {
+    "type": "BNR",
+    "word": 248,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 4 ft",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1281
+  },
+  "Radio Altitude 2 MSB (BCD)": {
+    "type": "BCD",
+    "word": 341,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 7990 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 117
+  },
+  "Radio Altitude 2 MSB (BNR)": {
+    "type": "BNR",
+    "word": 184,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8192 to 8188 ft",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1282
+  },
+  "ILS/Glide Deviation 1": {
+    "type": "BNR",
+    "word": 213,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.8192 to 0.8188 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 119
+  },
+  "ILS/Glide Deviation 2": {
+    "type": "BNR",
+    "word": 217,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.8192 to 0.8188 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 120
+  },
+  "VOR Bearing 1": {
+    "type": "BNR",
+    "word": 149,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 121
+  },
+  "VOR Bearing 2": {
+    "type": "BNR",
+    "word": 152,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1440
+  },
+  "VOR/Loc Deviation 1": {
+    "type": "BNR",
+    "word": 205,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.4096 to 0.4094 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 123
+  },
+  "VOR/Loc Deviation 2": {
+    "type": "BNR",
+    "word": 202,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.4096 to 0.4094 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1441
+  },
+  "Discrete Inner 1": {
+    "type": "",
+    "word": 153,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 125
+  },
+  "Discrete Inner 2": {
+    "type": "",
+    "word": 162,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 126
+  },
+  "Discrete Middle 1": {
+    "type": "",
+    "word": 153,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 127
+  },
+  "Discrete Middle 2": {
+    "type": "",
+    "word": 162,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 128
+  },
+  "Discrete Outer 1": {
+    "type": "",
+    "word": 153,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 129
+  },
+  "Discrete Outer 2": {
+    "type": "",
+    "word": 162,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 130
+  },
+  "Detection_Red_Warning_1: ENG 1 FIRE (ENG 1 FIRE  ON GROUND)": {
+    "type": "",
+    "word": 313,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 132
+  },
+  "Detection_Red_Warning_10: AFT SMK (AFT SMK - PAX CONFIG)": {
+    "type": "",
+    "word": 653,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 134
+  },
+  "Detection_Red_Warning_11: ELEC DC GEN 1+2 (DUAL DC GEN LOSS)": {
+    "type": "",
+    "word": 653,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 136
+  },
+  "Detection_Red_Warning_12: LDG GEAR NOT DN": {
+    "type": "",
+    "word": 653,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 138
+  },
+  "Detection_Red_Warning_13: CONFIG": {
+    "type": "",
+    "word": 650,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1429
+  },
+  "Detection_Red_Warning_14: NAC OVHT": {
+    "type": "",
+    "word": 650,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1431
+  },
+  "Detection_Red_Warning_15: PROP BRK (PROP BRK ALERT IN FLIGHT)": {
+    "type": "",
+    "word": 650,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1433
+  },
+  "Detection_Red_Warning_16: PROP BRK   (PROP BRK ALERT - UNLK)": {
+    "type": "",
+    "word": 650,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1435
+  },
+  "Detection_Red_Warning_17: PROP BRK (PROP BRK ALERT - GUST LOCK OFF)": {
+    "type": "",
+    "word": 650,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1437
+  },
+  "Detection_Red_Warning_18: PROP BRK   (PROP BRK ALERT - GUST LOCK ON)": {
+    "type": "",
+    "word": 661,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 150
+  },
+  "Detection_Red_Warning_19: PROP BRK (PROP BRK ALERT - PROP ROTATION)": {
+    "type": "",
+    "word": 661,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 152
+  },
+  "Detection_Red_Warning_2: ENG 1 FIRE (ENG 1 FIRE IN FLIGHT )": {
+    "type": "",
+    "word": 313,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 154
+  },
+  "Detection_Red_Warning_20: ENG 1 OIL PRESS (ENG 1 OIL PRESS LO-NORMAL RANGE)": {
+    "type": "",
+    "word": 661,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 156
+  },
+  "Detection_Red_Warning_21: ENG 1 OIL PRESS (ENG 1 OIL LO PR - NO FLAG)": {
+    "type": "",
+    "word": 661,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 158
+  },
+  "Detection_Red_Warning_22: ENG 1 OIL PRESS (ENG 1 OIL LO PR)": {
+    "type": "",
+    "word": 661,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 160
+  },
+  "Detection_Red_Warning_23: ENG 2 OIL PRESS (ENG 2 OIL PRESS LO-NORMAL RANGE)": {
+    "type": "",
+    "word": 661,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 162
+  },
+  "Detection_Red_Warning_24: ENG 2 OIL PRESS (ENG 2 OIL LO PR - NO FLAG)": {
+    "type": "",
+    "word": 665,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 164
+  },
+  "Detection_Red_Warning_25: ENG 2 OIL PRESS (ENG 2 OIL LO PR)": {
+    "type": "",
+    "word": 665,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 166
+  },
+  "Detection_Red_Warning_26: FLAPS UNLK (FLAPS UNLK DURING TAKE OFF)": {
+    "type": "",
+    "word": 665,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 168
+  },
+  "Detection_Red_Warning_27: FLAPS UNLK (FLAPS UNLK IN FLIGHT)": {
+    "type": "",
+    "word": 665,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 170
+  },
+  "Detection_Red_Warning_28: FLAPS UNLK (FLAPS UNLK IN APPROACH)": {
+    "type": "",
+    "word": 665,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 172
+  },
+  "Detection_Red_Warning_29: PITCH DISC (PITCH DISCONNECT)": {
+    "type": "",
+    "word": 665,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 174
+  },
+  "Detection_Red_Warning_3: ENG 2 FIRE (ENG 2 FIRE  ON GROUND)": {
+    "type": "",
+    "word": 313,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 176
+  },
+  "Detection_Red_Warning_30: EXCESS CAB ALT": {
+    "type": "",
+    "word": 664,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1386
+  },
+  "Detection_Red_Warning_31: EXCESS CAB \u2206P": {
+    "type": "",
+    "word": 664,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1388
+  },
+  "Detection_Red_Warning_32: ENG 1 OIL PRESS (ENG 1 OIL PRESS LO-NORMAL RANGE)": {
+    "type": "",
+    "word": 664,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1390
+  },
+  "Detection_Red_Warning_33: ENG 1 OIL PRESS (ENG 1 OIL LO PR - NO FLAG)": {
+    "type": "",
+    "word": 664,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1392
+  },
+  "Detection_Red_Warning_34: ENG 1 OIL PRESS (ENG 1 OIL LO PR)": {
+    "type": "",
+    "word": 664,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1394
+  },
+  "Detection_Red_Warning_35: ENG 2 OIL PRESS (ENG 2 OIL PRESS LO-NORMAL RANGE)": {
+    "type": "",
+    "word": 664,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1396
+  },
+  "Detection_Red_Warning_36: ENG 2 OIL PRESS (ENG 2 OIL LO PR - NO FLAG)": {
+    "type": "",
+    "word": 717,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 190
+  },
+  "Detection_Red_Warning_37: ENG 2 OIL PRESS (ENG 2 OIL LO PR)": {
+    "type": "",
+    "word": 717,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 192
+  },
+  "Detection_Red_Warning_38: PITCH RECONNCT (PITCH RECONNECT)": {
+    "type": "",
+    "word": 717,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 194
+  },
+  "Detection_Red_Warning_39: FWD SMK (FWD SMOKE - CNTNR CONFIG)": {
+    "type": "",
+    "word": 717,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 196
+  },
+  "Detection_Red_Warning_4: ENG 2 FIRE (ENG 2 FIRE IN FLIGHT )": {
+    "type": "",
+    "word": 313,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 198
+  },
+  "Detection_Red_Warning_40: AFT SMK (AFT SMOKE - CNTNR CONFIG)": {
+    "type": "",
+    "word": 717,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 200
+  },
+  "Detection_Red_Warning_41: AUX AFT SMK (AUX AFT COMPT SMOKE)": {
+    "type": "",
+    "word": 717,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 202
+  },
+  "Detection_Red_Warning_42: ENG 1 OUT (ENG 1 SEVERE MECH DAMAGE ON GND)": {
+    "type": "",
+    "word": 714,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1398
+  },
+  "Detection_Red_Warning_43: ENG 1 FIRE (ENG 1 FIRE AT TAKE OFF NOT ICING)": {
+    "type": "",
+    "word": 714,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1400
+  },
+  "Detection_Red_Warning_44: ENG 1 FIRE (ENG 1 FIRE AT TAKE OFF ICING)": {
+    "type": "",
+    "word": 714,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1402
+  },
+  "Detection_Red_Warning_45: ENG 2 OUT (ENG 2 SEVERE MECH DAMAGE ON GND)": {
+    "type": "",
+    "word": 714,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1404
+  },
+  "Detection_Red_Warning_46: ENG 2 FIRE (ENG 2 FIRE AT TAKE OFF NOT ICING)": {
+    "type": "",
+    "word": 714,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1406
+  },
+  "Detection_Red_Warning_47: ENG 2 FIRE (ENG 2 FIRE AT TAKE OFF ICING)": {
+    "type": "",
+    "word": 714,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1408
+  },
+  "Detection_Red_Warning_48: ENG 1 OUT (ENG 1 FLAME OUT AT TAKE OFF ICING CONDITIONS)": {
+    "type": "",
+    "word": 725,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 216
+  },
+  "Detection_Red_Warning_49: ENG 2 OUT (ENG 2 FLAME OUT AT TAKE OFF ICING CONDITIONS)": {
+    "type": "",
+    "word": 725,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 218
+  },
+  "Detection_Red_Warning_5: ENG 1+2 OUT (BOTH ENGINES FLAME OUT)": {
+    "type": "",
+    "word": 313,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 220
+  },
+  "Detection_Red_Warning_50: NEGATIVE CAB DP (NEGATIVE CAB DP)": {
+    "type": "",
+    "word": 725,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 222
+  },
+  "Detection_Red_Warning_51: ENG 1 OUT (ENG 1 FLAME OUT IN FLIGHT)": {
+    "type": "",
+    "word": 725,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 224
+  },
+  "Detection_Red_Warning_52: ENG 1 OUT (ENG 1 FLAME OUT ON GROUND)": {
+    "type": "",
+    "word": 725,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 226
+  },
+  "Detection_Red_Warning_53: ENG 2 OUT (ENG 2 FLAME OUT IN FLIGHT)": {
+    "type": "",
+    "word": 725,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 228
+  },
+  "Detection_Red_Warning_54: ENG 2 OUT (ENG 2 FLAME OUT ON GROUND)": {
+    "type": "",
+    "word": 653,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 230
+  },
+  "Detection_Red_Warning_55: RNP LNAV GUID": {
+    "type": "",
+    "word": 653,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 232
+  },
+  "Detection_Red_Warning_6: ENG 1 OUT (ENG 1 FLAME OUT AT TAKE OFF NOT ICING)": {
+    "type": "",
+    "word": 313,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 234
+  },
+  "Detection_Red_Warning_7: ENG 2 OUT (ENG 2 FLAME OUT AT TAKE OFF NOT ICING)": {
+    "type": "",
+    "word": 653,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 236
+  },
+  "Detection_Red_Warning_8: ELEC SMK (ELECTRICAL SMOKE)": {
+    "type": "",
+    "word": 653,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 238
+  },
+  "Detection_Red_Warning_9: FWD SMK (FWD SMOKE - PAX CONFIG)": {
+    "type": "",
+    "word": 653,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 240
+  },
+  "MASTER WARNING": {
+    "type": "",
+    "word": 633,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 241
+  },
+  "Master warning": {
+    "type": "",
+    "word": 313,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 243
+  },
+  "VOR Selected Frequency 1 LSB": {
+    "type": "BCD",
+    "word": 101,
+    "msb": 8,
+    "lsb": 5,
+    "range": "0 to 0.99 MHz",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 244
+  },
+  "VOR Selected Frequency 1 MSB": {
+    "type": "BCD",
+    "word": 101,
+    "msb": 7,
+    "lsb": 5,
+    "range": "0 to 79 MHz",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 245
+  },
+  "VOR Selected Frequency 2 LSB": {
+    "type": "BCD",
+    "word": 101,
+    "msb": 8,
+    "lsb": 5,
+    "range": "0 to 0.99 MHz",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 246
+  },
+  "VOR Selected Frequency 2 MSB": {
+    "type": "BCD",
+    "word": 101,
+    "msb": 7,
+    "lsb": 5,
+    "range": "0 to 79 MHz",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 247
+  },
+  "DME Distance 1": {
+    "type": "BNR",
+    "word": 165,
+    "msb": 9,
+    "lsb": 1,
+    "range": "0 to 511 Nm",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 248
+  },
+  "DME Distance 2": {
+    "type": "BNR",
+    "word": 165,
+    "msb": 9,
+    "lsb": 1,
+    "range": "0 to 511 Nm",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 249
+  },
+  "Distance to missed approach point 1": {
+    "type": "BNR",
+    "word": 569,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 2047.5 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 982
+  },
+  "Distance to missed approach point 2": {
+    "type": "BNR",
+    "word": 573,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 2047.5 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 983
+  },
+  "Discrete all gear": {
+    "type": "",
+    "word": 8,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 252
+  },
+  "Discrete main gear": {
+    "type": "",
+    "word": 8,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 253
+  },
+  "TAWS alert: Audio on PWS inhibit": {
+    "type": "",
+    "word": 445,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 254
+  },
+  "TAWS alert: Glideslope cancel": {
+    "type": "",
+    "word": 445,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 255
+  },
+  "TAWS alert: GPWS caution": {
+    "type": "",
+    "word": 445,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 256
+  },
+  "TAWS alert: GPWS inop": {
+    "type": "",
+    "word": 445,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 257
+  },
+  "TAWS alert: GPWS warning": {
+    "type": "",
+    "word": 445,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 258
+  },
+  "TAWS alert: Terrain awareness": {
+    "type": "",
+    "word": 640,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 259
+  },
+  "TAWS alert: Terrain fail": {
+    "type": "",
+    "word": 640,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 848
+  },
+  "TAWS alert: GPWS fail": {
+    "type": "",
+    "word": 640,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 849
+  },
+  "TAWS alert: Terrain display discrete 1": {
+    "type": "",
+    "word": 640,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 262
+  },
+  "TAWS alert: Terrain display discrete 2": {
+    "type": "",
+    "word": 640,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 263
+  },
+  "TAWS alert: Terrain obstacle caution": {
+    "type": "",
+    "word": 640,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 846
+  },
+  "TAWS alert: Terrain obstacle warning": {
+    "type": "",
+    "word": 640,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 845
+  },
+  "TAWS status: Caution terrain": {
+    "type": "",
+    "word": 509,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 266
+  },
+  "TAWS status: Dont sink": {
+    "type": "",
+    "word": 485,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 267
+  },
+  "TAWS status: Glideslope": {
+    "type": "",
+    "word": 485,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 268
+  },
+  "TAWS status: Minimums": {
+    "type": "",
+    "word": 485,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 269
+  },
+  "TAWS status: Obstacle - Obstacle": {
+    "type": "",
+    "word": 509,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 270
+  },
+  "TAWS status: Pull up": {
+    "type": "",
+    "word": 485,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 271
+  },
+  "TAWS status: Sink rate": {
+    "type": "",
+    "word": 485,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 272
+  },
+  "TAWS status: Obstacle Ahead": {
+    "type": "",
+    "word": 509,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 273
+  },
+  "TAWS status: Terrain ahead": {
+    "type": "",
+    "word": 509,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 274
+  },
+  "TAWS status: Terrain-terrain": {
+    "type": "",
+    "word": 485,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 275
+  },
+  "TAWS status: Too low flaps": {
+    "type": "",
+    "word": 485,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 276
+  },
+  "TAWS status: Too low gear": {
+    "type": "",
+    "word": 485,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 277
+  },
+  "TAWS status: Too low terrain": {
+    "type": "",
+    "word": 485,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 278
+  },
+  "TAWS status: Warning terrain": {
+    "type": "",
+    "word": 509,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 279
+  },
+  "Terrain Display Range: Range display 1": {
+    "type": "",
+    "word": 245,
+    "msb": 10,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 280
+  },
+  "Terrain Display Range: Range display 2": {
+    "type": "",
+    "word": 245,
+    "msb": 12,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 281
+  },
+  "Terrain Display Range: Range validation 1": {
+    "type": "",
+    "word": 245,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 282
+  },
+  "Terrain Display Range: Range validation 2": {
+    "type": "",
+    "word": 245,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 283
+  },
+  "Terrain Display Range: Range validation 3": {
+    "type": "",
+    "word": 245,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 284
+  },
+  "Terrain Display Status: Flaps override": {
+    "type": "",
+    "word": 249,
+    "msb": 9,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 285
+  },
+  "Terrain Display Status: Terrain display caution": {
+    "type": "",
+    "word": 249,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 286
+  },
+  "Terrain Display Status: Terrain display warning": {
+    "type": "",
+    "word": 249,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 287
+  },
+  "Terrain Display Status: Terrain inhibit": {
+    "type": "",
+    "word": 249,
+    "msb": 9,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 288
+  },
+  "Terrain Display Status: Terrain pop 1": {
+    "type": "",
+    "word": 249,
+    "msb": 9,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 289
+  },
+  "Terrain Display Status: Terrain pop 2": {
+    "type": "",
+    "word": 249,
+    "msb": 9,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 290
+  },
+  "Terrain Display Status: Terrain valid": {
+    "type": "",
+    "word": 249,
+    "msb": 9,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 291
+  },
+  "Gpws Status": {
+    "type": "",
+    "word": 125,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 292
+  },
+  "AOA1": {
+    "type": "BNR",
+    "word": 251,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-30 to +70 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 293
+  },
+  "AOA2": {
+    "type": "BNR",
+    "word": 507,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-30 to +70 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 294
+  },
+  "Hydraulic aux.   low press.": {
+    "type": "",
+    "word": 765,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 295
+  },
+  "Hydraulic blue   low press.": {
+    "type": "",
+    "word": 765,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 296
+  },
+  "Hydraulic green low press.": {
+    "type": "",
+    "word": 765,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 297
+  },
+  "Ground Speed 1": {
+    "type": "BNR",
+    "word": 437,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 512 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 298
+  },
+  "Ground Speed 2": {
+    "type": "BNR",
+    "word": 441,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 512 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 299
+  },
+  "L/G Selector": {
+    "type": "",
+    "word": 448,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 300
+  },
+  "Drift Angle 1": {
+    "type": "BNR",
+    "word": 981,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 301
+  },
+  "Drift Angle 2": {
+    "type": "BNR",
+    "word": 985,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 302
+  },
+  "Wind Speed 1": {
+    "type": "BNR",
+    "word": 984,
+    "msb": 12,
+    "lsb": 5,
+    "range": "0 to 255 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1442
+  },
+  "Wind Speed 2": {
+    "type": "BNR",
+    "word": 994,
+    "msb": 12,
+    "lsb": 5,
+    "range": "0 to 255 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 304
+  },
+  "Wind Direction 1": {
+    "type": "BNR",
+    "word": 373,
+    "msb": 12,
+    "lsb": 4,
+    "range": "0 to 360 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 305
+  },
+  "Wind Direction 2": {
+    "type": "BNR",
+    "word": 377,
+    "msb": 12,
+    "lsb": 4,
+    "range": "0 to 360 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 306
+  },
+  "LATitude 1 LSB": {
+    "type": "BNR",
+    "word": 401,
+    "msb": 9,
+    "lsb": 1,
+    "range": "0 to 0.0878906 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 307
+  },
+  "LATitude 1 MSB": {
+    "type": "BNR",
+    "word": 397,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 308
+  },
+  "LATitude 2 LSB": {
+    "type": "BNR",
+    "word": 465,
+    "msb": 9,
+    "lsb": 1,
+    "range": "0 to 0.0878906 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 309
+  },
+  "LATitude 2 MSB": {
+    "type": "BNR",
+    "word": 461,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 310
+  },
+  "Latitude Fine 1": {
+    "type": "BNR",
+    "word": 451,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.000172 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 966
+  },
+  "LONGitude 1 LSB": {
+    "type": "BNR",
+    "word": 463,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.0878906 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 958
+  },
+  "LONGitude 1 MSB": {
+    "type": "BNR",
+    "word": 641,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 959
+  },
+  "LONGitude 2 LSB": {
+    "type": "BNR",
+    "word": 479,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.0878906 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 961
+  },
+  "LONGitude 2 MSB": {
+    "type": "BNR",
+    "word": 472,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 962
+  },
+  "Longitude Fine 1": {
+    "type": "BNR",
+    "word": 462,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.000172 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1416
+  },
+  "Longitude Fine 2": {
+    "type": "BNR",
+    "word": 473,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.000172 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 963
+  },
+  "Brake Pressure Left Outboard": {
+    "type": "BNR",
+    "word": 43,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4998.78 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 318
+  },
+  "Brake Pressure Right Outboard": {
+    "type": "BNR",
+    "word": 46,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4998.78 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 319
+  },
+  "Brake Pressure Left Inboard": {
+    "type": "BNR",
+    "word": 1002,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4998.78 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1161
+  },
+  "Brake Pressure Right Inboard": {
+    "type": "BNR",
+    "word": 107,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4998.78 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 321
+  },
+  "CAPT LH Pedal Brake Application": {
+    "type": "",
+    "word": 185,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 322
+  },
+  "CAPT RH Pedal Brake Application": {
+    "type": "",
+    "word": 185,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 323
+  },
+  "F/O LH Pedal Brake Application": {
+    "type": "",
+    "word": 185,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 324
+  },
+  "F/O RH Pedal Brake Application": {
+    "type": "",
+    "word": 185,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 325
+  },
+  "Fuel Flow 1 (KPH)": {
+    "type": "BNR",
+    "word": 98,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095 KPH",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 326
+  },
+  "Fuel Flow 1 (PPH)": {
+    "type": "BNR",
+    "word": 89,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095 PPH",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 327
+  },
+  "Fuel Flow 2 (KPH)": {
+    "type": "BNR",
+    "word": 88,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095 KPH",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1412
+  },
+  "Fuel Flow 2 (PPH)": {
+    "type": "BNR",
+    "word": 85,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095 PPH",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 329
+  },
+  "ITT 1": {
+    "type": "BNR",
+    "word": 781,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 1499.64 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 330
+  },
+  "ITT 2": {
+    "type": "BNR",
+    "word": 778,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 1499.64 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1415
+  },
+  "4096 Ident Code": {
+    "type": "BNR",
+    "word": 769,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 332
+  },
+  "ATC modeS input bus 1": {
+    "type": "",
+    "word": 832,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 333
+  },
+  "ATC modeS input bus 2": {
+    "type": "",
+    "word": 832,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 334
+  },
+  "TCAS Control display": {
+    "type": "",
+    "word": 189,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 335
+  },
+  "Resolution Advisory: Advisory Rate": {
+    "type": "BNR",
+    "word": 362,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-6400 to 6300 ft/mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1425
+  },
+  "Resolution Advisory: Combined Control": {
+    "type": "",
+    "word": 482,
+    "msb": 3,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 337
+  },
+  "Resolution Advisory: Down Advisory": {
+    "type": "",
+    "word": 482,
+    "msb": 12,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 338
+  },
+  "Resolution Advisory: Up advisory": {
+    "type": "",
+    "word": 482,
+    "msb": 9,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 339
+  },
+  "Resolution Advisory: Vertical Control": {
+    "type": "",
+    "word": 482,
+    "msb": 6,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 340
+  },
+  "Sensiblity level": {
+    "type": "",
+    "word": 189,
+    "msb": 5,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 341
+  },
+  "Special Pulse Identifier": {
+    "type": "",
+    "word": 129,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 342
+  },
+  "TCAS fault summary: Attitude input bus": {
+    "type": "",
+    "word": 832,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 343
+  },
+  "TCAS fault summary: BITE test inhibit": {
+    "type": "",
+    "word": 896,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 344
+  },
+  "TCAS fault summary: CFDIU/CMC input bus": {
+    "type": "",
+    "word": 896,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 345
+  },
+  "TCAS fault summary: Commande word ack": {
+    "type": "",
+    "word": 896,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 346
+  },
+  "TCAS fault summary: Lower antenna": {
+    "type": "",
+    "word": 832,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 347
+  },
+  "TCAS fault summary: Magnetic input bus": {
+    "type": "",
+    "word": 832,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 348
+  },
+  "TCAS fault summary: RA1 display fail": {
+    "type": "",
+    "word": 896,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 349
+  },
+  "TCAS fault summary: RA2 display fail": {
+    "type": "",
+    "word": 896,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 350
+  },
+  "TCAS fault summary: Radio alti input bus 1": {
+    "type": "",
+    "word": 832,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 351
+  },
+  "TCAS fault summary: Radio alti input bus 2": {
+    "type": "",
+    "word": 832,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 352
+  },
+  "TCAS fault summary: Selected modeS transp": {
+    "type": "",
+    "word": 896,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 353
+  },
+  "TCAS fault summary: TA1 display fail": {
+    "type": "",
+    "word": 896,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 354
+  },
+  "TCAS fault summary: TA2 display fail": {
+    "type": "",
+    "word": 896,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 355
+  },
+  "TCAS fault summary: TCAS computer unit": {
+    "type": "",
+    "word": 832,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 356
+  },
+  "TCAS fault summary: TCAS system failure": {
+    "type": "",
+    "word": 832,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 357
+  },
+  "TCAS fault summary: Upper antenna": {
+    "type": "",
+    "word": 832,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 358
+  },
+  "Traffic Advisory: Intruder Number": {
+    "type": "BNR",
+    "word": 1013,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 32",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 359
+  },
+  "Traffic Advisory: Intruder Range": {
+    "type": "BNR",
+    "word": 1017,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 128 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 360
+  },
+  "Traffic Advisory: Intruder Sensibility level": {
+    "type": "",
+    "word": 1013,
+    "msb": 8,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 361
+  },
+  "TAWS alert: Windshear caution": {
+    "type": "",
+    "word": 445,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 362
+  },
+  "TAWS alert: Windshear inop": {
+    "type": "",
+    "word": 445,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 363
+  },
+  "TAWS alert: Windshear warning": {
+    "type": "",
+    "word": 445,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 364
+  },
+  "TAWS status: Windshear": {
+    "type": "",
+    "word": 509,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 365
+  },
+  "TAWS status: Caution windshear voice": {
+    "type": "",
+    "word": 509,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 366
+  },
+  "Selected Baro-Setting 1 (BCD)(LSB)": {
+    "type": "BCD",
+    "word": 701,
+    "msb": 8,
+    "lsb": 1,
+    "range": "0 to 9.9 hPa",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 367
+  },
+  "Selected Baro-Setting 1 (BCD)(MSB)": {
+    "type": "BCD",
+    "word": 701,
+    "msb": 10,
+    "lsb": 1,
+    "range": "0 to 3990 hPa",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 368
+  },
+  "Selected Baro-Setting 2 (BCD)(LSB)": {
+    "type": "BCD",
+    "word": 701,
+    "msb": 8,
+    "lsb": 1,
+    "range": "0 to 9.9 hPa",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 369
+  },
+  "Selected Baro-Setting 2 (BCD)(MSB)": {
+    "type": "BCD",
+    "word": 701,
+    "msb": 10,
+    "lsb": 1,
+    "range": "0 to 3990 hPa",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 370
+  },
+  "Selected altitude 1": {
+    "type": "BNR",
+    "word": 501,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 65520 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 371
+  },
+  "Selected altitude 2": {
+    "type": "BNR",
+    "word": 505,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 65520 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 372
+  },
+  "Selected speed 1": {
+    "type": "BNR",
+    "word": 949,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 512 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 373
+  },
+  "Selected speed 2": {
+    "type": "BNR",
+    "word": 953,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 512 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 374
+  },
+  "Selected vertical speed1": {
+    "type": "BNR",
+    "word": 973,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32752 ft/mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 375
+  },
+  "Selected vertical speed2": {
+    "type": "BNR",
+    "word": 970,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32752 ft/mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1427
+  },
+  "Selected Heading left": {
+    "type": "BNR",
+    "word": 933,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 377
+  },
+  "Selected Heading right": {
+    "type": "BNR",
+    "word": 997,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 378
+  },
+  "Selected Course left": {
+    "type": "BNR",
+    "word": 920,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 360 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1426
+  },
+  "Selected Course right": {
+    "type": "BNR",
+    "word": 930,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 360 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 380
+  },
+  "Desired Track 1": {
+    "type": "BNR",
+    "word": 280,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1384
+  },
+  "Desired Track 2": {
+    "type": "BNR",
+    "word": 294,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1013
+  },
+  "Approach Category": {
+    "type": "",
+    "word": 853,
+    "msb": 3,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 384
+  },
+  "Selected DH 1 LSB": {
+    "type": "BNR",
+    "word": 757,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 3.875 ft",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 385
+  },
+  "Selected DH 1 MSB": {
+    "type": "BNR",
+    "word": 757,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8192 to 8188 ft",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 386
+  },
+  "Selected DH 2 LSB": {
+    "type": "BNR",
+    "word": 757,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 3.875 ft",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 387
+  },
+  "Selected DH 2 MSB": {
+    "type": "BNR",
+    "word": 757,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8192 to 8188 ft",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 388
+  },
+  "DU1 status": {
+    "type": "",
+    "word": 957,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 389
+  },
+  "DU2 status": {
+    "type": "",
+    "word": 957,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 390
+  },
+  "DU4 status": {
+    "type": "",
+    "word": 1021,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 391
+  },
+  "DU5 status": {
+    "type": "",
+    "word": 1023,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 1014
+  },
+  "FD Bar Display selected": {
+    "type": "",
+    "word": 885,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 394
+  },
+  "ND display": {
+    "type": "",
+    "word": 37,
+    "msb": 8,
+    "lsb": 4,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 398
+  },
+  "DU3 status": {
+    "type": "",
+    "word": 1021,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 399
+  },
+  "Proc Displayed ID 1 MSB": {
+    "type": "BNR",
+    "word": 600,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 63",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1418
+  },
+  "Proc Displayed ID 1 LSB": {
+    "type": "BNR",
+    "word": 601,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 262080",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 401
+  },
+  "Proc Displayed ID 2 MSB": {
+    "type": "BNR",
+    "word": 728,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 63",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1419
+  },
+  "Proc Displayed ID 2 LSB": {
+    "type": "BNR",
+    "word": 729,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 262080",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 403
+  },
+  "26VAC Bus 1 Status": {
+    "type": "",
+    "word": 116,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1122
+  },
+  "26VAC Bus 2 Status": {
+    "type": "",
+    "word": 116,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1123
+  },
+  "26VAC STBY Bus Status": {
+    "type": "",
+    "word": 116,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1124
+  },
+  "AC 1 BUS STATUS": {
+    "type": "",
+    "word": 116,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1125
+  },
+  "AC 2 BUS STATUS": {
+    "type": "",
+    "word": 116,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1126
+  },
+  "AC Bus 1 OFF": {
+    "type": "",
+    "word": 116,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1127
+  },
+  "AC Bus 2 OFF": {
+    "type": "",
+    "word": 116,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1128
+  },
+  "ACW Bus 1 OFF": {
+    "type": "",
+    "word": 116,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1129
+  },
+  "ACW Bus 2 OFF": {
+    "type": "",
+    "word": 116,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1130
+  },
+  "DC 1 BUS STATUS": {
+    "type": "",
+    "word": 116,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1131
+  },
+  "DC 2 BUS STATUS": {
+    "type": "",
+    "word": 116,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1132
+  },
+  "DC STBY Bus OFF": {
+    "type": "",
+    "word": 172,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1133
+  },
+  "Eng Bleed Valve Position LH": {
+    "type": "",
+    "word": 322,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 416
+  },
+  "Eng Bleed Valve Position RH": {
+    "type": "",
+    "word": 322,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 417
+  },
+  "HP Air Bleed 1": {
+    "type": "",
+    "word": 322,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 418
+  },
+  "HP Air Bleed 2": {
+    "type": "",
+    "word": 322,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 419
+  },
+  "CAC 1 STATUS": {
+    "type": "",
+    "word": 637,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 420
+  },
+  "CAC 2 STATUS": {
+    "type": "",
+    "word": 637,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 421
+  },
+  "EEC 1 Fault": {
+    "type": "",
+    "word": 2,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 422
+  },
+  "EEC 2 Fault": {
+    "type": "",
+    "word": 2,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 423
+  },
+  "MFC1-A STATUS": {
+    "type": "",
+    "word": 1023,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 1006
+  },
+  "MFC1-B STATUS": {
+    "type": "",
+    "word": 514,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 999
+  },
+  "MFC2-A STATUS": {
+    "type": "",
+    "word": 1023,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 1008
+  },
+  "MFC2-B STATUS": {
+    "type": "",
+    "word": 514,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1000
+  },
+  "PEC 1 fault": {
+    "type": "",
+    "word": 258,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 432
+  },
+  "PEC 1 Status": {
+    "type": "",
+    "word": 125,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 433
+  },
+  "PEC 2 fault": {
+    "type": "",
+    "word": 258,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 434
+  },
+  "PEC 2 Status": {
+    "type": "",
+    "word": 125,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 435
+  },
+  "TQ1": {
+    "type": "BNR",
+    "word": 229,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 256 % RPM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 436
+  },
+  "TQ2": {
+    "type": "BNR",
+    "word": 293,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 256 % RPM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 437
+  },
+  "Objective TQ 1": {
+    "type": "BNR",
+    "word": 408,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-256 to 256 % RPM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1424
+  },
+  "Objective TQ 2": {
+    "type": "BNR",
+    "word": 418,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-256 to 256 % RPM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 439
+  },
+  "Fuel Quantity 1 (ATR42 Kg)": {
+    "type": "BNR",
+    "word": 141,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Kg",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 440
+  },
+  "Fuel Quantity 1 (ATR72 Kg)": {
+    "type": "BNR",
+    "word": 141,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Kg",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 441
+  },
+  "Fuel Quantity 2 (ATR42 Kg)": {
+    "type": "BNR",
+    "word": 138,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Kg",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 1379
+  },
+  "Fuel Quantity 2 (ATR72 Kg)": {
+    "type": "BNR",
+    "word": 138,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Kg",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 1380
+  },
+  "Stick Pusher": {
+    "type": "",
+    "word": 565,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 444
+  },
+  "Stick shaker captain": {
+    "type": "",
+    "word": 66,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 445
+  },
+  "Stick shaker first officer": {
+    "type": "",
+    "word": 66,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 446
+  },
+  "Nav mode 1": {
+    "type": "",
+    "word": 644,
+    "msb": 4,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1283
+  },
+  "Nav mode 2": {
+    "type": "",
+    "word": 644,
+    "msb": 8,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1284
+  },
+  "ND configuration": {
+    "type": "",
+    "word": 1023,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 1015
+  },
+  "Ice Detection": {
+    "type": "",
+    "word": 633,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 453
+  },
+  "Icing AOA": {
+    "type": "",
+    "word": 633,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 454
+  },
+  "Eng Overtemp LH": {
+    "type": "",
+    "word": 629,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 455
+  },
+  "Eng Overtemp RH": {
+    "type": "",
+    "word": 629,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 456
+  },
+  "Yaw Trim Surface Position": {
+    "type": "BNR",
+    "word": 123,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-19.7 to +13.7 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 458
+  },
+  "Roll Trim Surface Position": {
+    "type": "BNR",
+    "word": 187,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 4 to + 4 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 460
+  },
+  "Captain Probes Anti-Ice Selection": {
+    "type": "",
+    "word": 181,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 461
+  },
+  "F/O Probes Anti-Ice Selection": {
+    "type": "",
+    "word": 181,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 462
+  },
+  "Horns Aileron & RH Elevator Anti-Ice": {
+    "type": "",
+    "word": 181,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 463
+  },
+  "Horns Rudder & LH Elevator Anti-Ice": {
+    "type": "",
+    "word": 181,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 464
+  },
+  "Ice Propellers Slow": {
+    "type": "",
+    "word": 63,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 465
+  },
+  "Ice-Boots Mode Selection": {
+    "type": "",
+    "word": 117,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 466
+  },
+  "Ice-LH Side Windows": {
+    "type": "",
+    "word": 806,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1033
+  },
+  "Ice-Mode Auto Selection": {
+    "type": "",
+    "word": 63,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 468
+  },
+  "Ice-RH Side Windows": {
+    "type": "",
+    "word": 806,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1034
+  },
+  "LH Windshield Anti-Ice": {
+    "type": "",
+    "word": 181,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 470
+  },
+  "Propeller Anti-Ice 1": {
+    "type": "",
+    "word": 181,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 471
+  },
+  "Propeller Anti-Ice 2": {
+    "type": "",
+    "word": 181,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 472
+  },
+  "RH Windshield Anti-Ice": {
+    "type": "",
+    "word": 181,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 473
+  },
+  "STBY Probes Anti-Ice": {
+    "type": "",
+    "word": 181,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 474
+  },
+  "De-Icing Airframe ON": {
+    "type": "",
+    "word": 633,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 475
+  },
+  "Hydraulic Blue Pressure": {
+    "type": "BNR",
+    "word": 302,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 20000 psi",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 476
+  },
+  "Hydraulic Green Pressure": {
+    "type": "BNR",
+    "word": 299,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 20000 psi",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 477
+  },
+  "Pitch Trim Down Command Captain": {
+    "type": "",
+    "word": 185,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 478
+  },
+  "Pitch Trim Down Command F/O": {
+    "type": "",
+    "word": 185,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 479
+  },
+  "Pitch Trim Down Command Stand By": {
+    "type": "",
+    "word": 185,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 480
+  },
+  "Pitch Trim Up Command Captain": {
+    "type": "",
+    "word": 185,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 481
+  },
+  "Pitch Trim Up Command F/O": {
+    "type": "",
+    "word": 185,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 482
+  },
+  "Pitch Trim Up Command Stand By": {
+    "type": "",
+    "word": 185,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 483
+  },
+  "Roll Trim LH Command": {
+    "type": "",
+    "word": 693,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 484
+  },
+  "Roll Trim RH Command": {
+    "type": "",
+    "word": 693,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 485
+  },
+  "Yaw Trim LH Command": {
+    "type": "",
+    "word": 565,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 486
+  },
+  "Yaw Trim RH Command": {
+    "type": "",
+    "word": 565,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 487
+  },
+  "Effort Pitch Axis (Capt Down)": {
+    "type": "",
+    "word": 8,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 488
+  },
+  "Effort Pitch Axis (Capt Up)": {
+    "type": "",
+    "word": 8,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 489
+  },
+  "Effort Pitch Axis (F/O Down)": {
+    "type": "",
+    "word": 8,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 490
+  },
+  "Effort Pitch Axis (F/O Up)": {
+    "type": "",
+    "word": 16,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 491
+  },
+  "Pitch Captain Axis Effort": {
+    "type": "BNR",
+    "word": 16,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-2048 to 2047 N",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 492
+  },
+  "Pitch F/O Axis Effort": {
+    "type": "BNR",
+    "word": 20,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-2048 to 2047 N",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 493
+  },
+  "LH Pitch Ctl Position": {
+    "type": "BNR",
+    "word": 62,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 13.25 to + 8.75 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 494
+  },
+  "RH Pitch Ctl Position": {
+    "type": "BNR",
+    "word": 55,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 13.25 to + 8.75 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 495
+  },
+  "Roll Axis Effort": {
+    "type": "BNR",
+    "word": 12,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-2048 to 2047 N",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 496
+  },
+  "ROLL control wheel pos.": {
+    "type": "BNR",
+    "word": 49,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 107 to + 107 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 497
+  },
+  "Yaw Axis Effort": {
+    "type": "BNR",
+    "word": 5,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-2048 to 2047 N",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 498
+  },
+  "YAW control ped. pos.": {
+    "type": "BNR",
+    "word": 33,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 12.7 to + 12.7 deg",
+    "rate": 16.0,
+    "subframe": "1 to 4",
+    "row": 499
+  },
+  "Event Marker": {
+    "type": "",
+    "word": 64,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 500
+  },
+  "Date (day)": {
+    "type": "BCD",
+    "word": 65,
+    "msb": 11,
+    "lsb": 6,
+    "range": "",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 501
+  },
+  "Date (month)": {
+    "type": "BCD",
+    "word": 65,
+    "msb": 4,
+    "lsb": 1,
+    "range": "",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 502
+  },
+  "Date (year)": {
+    "type": "BCD",
+    "word": 65,
+    "msb": 8,
+    "lsb": 1,
+    "range": "",
+    "rate": 0.25,
+    "subframe": "2.0",
+    "row": 503
+  },
+  "A/C Flight ident 1 character 1": {
+    "type": "",
+    "word": 833,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 504
+  },
+  "A/C Flight ident 1 character 10": {
+    "type": "",
+    "word": 961,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 505
+  },
+  "A/C Flight ident 1 character 2": {
+    "type": "",
+    "word": 833,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 506
+  },
+  "A/C Flight ident 1 character 3": {
+    "type": "",
+    "word": 833,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 507
+  },
+  "A/C Flight ident 1 character 4": {
+    "type": "",
+    "word": 833,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 508
+  },
+  "A/C Flight ident 1 character 5": {
+    "type": "",
+    "word": 897,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 509
+  },
+  "A/C Flight ident 1 character 6": {
+    "type": "",
+    "word": 897,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 510
+  },
+  "A/C Flight ident 1 character 7": {
+    "type": "",
+    "word": 897,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 511
+  },
+  "A/C Flight ident 1 character 8": {
+    "type": "",
+    "word": 897,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 512
+  },
+  "A/C Flight ident 1 character 9": {
+    "type": "",
+    "word": 961,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 513
+  },
+  "A/C Ident 1": {
+    "type": "",
+    "word": 637,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 514
+  },
+  "A/C Ident 2": {
+    "type": "",
+    "word": 637,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 515
+  },
+  "A/C Ident 3": {
+    "type": "",
+    "word": 637,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 516
+  },
+  "A/C Ident 4": {
+    "type": "",
+    "word": 637,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 517
+  },
+  "A/C Ident 5": {
+    "type": "",
+    "word": 637,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 518
+  },
+  "A/C Ident 6": {
+    "type": "",
+    "word": 637,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 519
+  },
+  "A/C Ident 7": {
+    "type": "",
+    "word": 637,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 520
+  },
+  "A/C Ident 8": {
+    "type": "",
+    "word": 637,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 521
+  },
+  "A/C Ident 9": {
+    "type": "",
+    "word": 637,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 522
+  },
+  "A/C navigation performance 1 (MSB)": {
+    "type": "BNR",
+    "word": 53,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32760 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 523
+  },
+  "A/C navigation performance 1 (LSB)": {
+    "type": "BNR",
+    "word": 257,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 0.03125 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 526
+  },
+  "A/C navigation performance 1  MSB)": {
+    "type": "BNR",
+    "word": 53,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 128 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 525
+  },
+  "A/C navigation performance 2 (MSB)": {
+    "type": "BNR",
+    "word": 57,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 128 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 529
+  },
+  "A/C navigation performance 2 (LSB)": {
+    "type": "BNR",
+    "word": 693,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 0.03125 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 530
+  },
+  "A/C Pin prog integrity": {
+    "type": "",
+    "word": 637,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 531
+  },
+  "A/C Type 1": {
+    "type": "",
+    "word": 637,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 532
+  },
+  "A/C Type 2": {
+    "type": "",
+    "word": 637,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 533
+  },
+  "A/C Type 3": {
+    "type": "",
+    "word": 637,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 534
+  },
+  "A/C Type 4": {
+    "type": "",
+    "word": 637,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 535
+  },
+  "ACW Generatrice 1 Fault": {
+    "type": "",
+    "word": 130,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 536
+  },
+  "ACW Generatrice 2 Fault": {
+    "type": "",
+    "word": 130,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 537
+  },
+  "ADC selection (Captain)": {
+    "type": "",
+    "word": 825,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 539
+  },
+  "ADC selection (F/O)": {
+    "type": "",
+    "word": 825,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 541
+  },
+  "ADC selection 1": {
+    "type": "",
+    "word": 957,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 543
+  },
+  "ADC selection 2": {
+    "type": "",
+    "word": 1021,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 545
+  },
+  "ADC Switch Selection (provision)": {
+    "type": "",
+    "word": 185,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 546
+  },
+  "AFCS Abnormal Disconnect": {
+    "type": "",
+    "word": 309,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 548
+  },
+  "AP/YD/Approach Alert": {
+    "type": "",
+    "word": 309,
+    "msb": 7,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 550
+  },
+  "AHRS selection (Captain)": {
+    "type": "",
+    "word": 825,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 552
+  },
+  "AHRS selection (F/O)": {
+    "type": "",
+    "word": 825,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 554
+  },
+  "AHRS selection 1": {
+    "type": "",
+    "word": 957,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 556
+  },
+  "AHRS selection 2": {
+    "type": "",
+    "word": 1021,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 558
+  },
+  "AIR FLOW CONTROL": {
+    "type": "",
+    "word": 693,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 559
+  },
+  "APM aircraft test (light test)": {
+    "type": "",
+    "word": 64,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 560
+  },
+  "APM enable test": {
+    "type": "",
+    "word": 961,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 561
+  },
+  "APM FAULT": {
+    "type": "",
+    "word": 633,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 562
+  },
+  "APM ON/OFF": {
+    "type": "",
+    "word": 565,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 563
+  },
+  "APM Version 1": {
+    "type": "",
+    "word": 128,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 564
+  },
+  "APM Version 2": {
+    "type": "",
+    "word": 128,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 565
+  },
+  "APM Version 3": {
+    "type": "",
+    "word": 128,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 566
+  },
+  "APM Version 4": {
+    "type": "",
+    "word": 128,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 567
+  },
+  "Beta 1": {
+    "type": "BNR",
+    "word": 13,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 568
+  },
+  "Beta 2": {
+    "type": "BNR",
+    "word": 42,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1383
+  },
+  "Boost PW127M": {
+    "type": "",
+    "word": 125,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 571
+  },
+  "CLA 1 Fuel shut off": {
+    "type": "",
+    "word": 61,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 572
+  },
+  "CLA 2 Fuel shut off": {
+    "type": "",
+    "word": 61,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 573
+  },
+  "Cruise Speed Low": {
+    "type": "",
+    "word": 565,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 574
+  },
+  "Current detector Left": {
+    "type": "BNR",
+    "word": 303,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 2133 Amp",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1164
+  },
+  "Current detector Right": {
+    "type": "BNR",
+    "word": 363,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 2133 Amp",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 576
+  },
+  "DC Bus 1": {
+    "type": "BNR",
+    "word": 171,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 31.99219 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1165
+  },
+  "DC Bus 2": {
+    "type": "BNR",
+    "word": 235,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 31.99219 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1166
+  },
+  "DC Emergency Bus": {
+    "type": "BNR",
+    "word": 11,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 579
+  },
+  "DC Essential Bus 1": {
+    "type": "BNR",
+    "word": 75,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 580
+  },
+  "DC Essential Bus 2": {
+    "type": "BNR",
+    "word": 139,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 581
+  },
+  "DC Generatrice 1 Fault": {
+    "type": "",
+    "word": 121,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 582
+  },
+  "DC Generatrice 2 Fault": {
+    "type": "",
+    "word": 121,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 583
+  },
+  "DC Generatrice Utilities 1&2": {
+    "type": "",
+    "word": 130,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 584
+  },
+  "Degraded Perf": {
+    "type": "",
+    "word": 565,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 585
+  },
+  "Anti-Ice Propeller 1 Fault": {
+    "type": "",
+    "word": 117,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 586
+  },
+  "Anti-Ice Propeller 2 Fault": {
+    "type": "",
+    "word": 117,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 587
+  },
+  "De-Icing Airframe FAULT": {
+    "type": "",
+    "word": 181,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 588
+  },
+  "De-Icing Engine 1 Boots Fault": {
+    "type": "",
+    "word": 181,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 589
+  },
+  "De-Icing Engine 2 Boots Fault": {
+    "type": "",
+    "word": 181,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 590
+  },
+  "Discrete Low pitch 1": {
+    "type": "",
+    "word": 565,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 591
+  },
+  "Discrete Low pitch 2": {
+    "type": "",
+    "word": 565,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 592
+  },
+  "E/W velocity 1 LSB": {
+    "type": "BNR",
+    "word": 644,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 1.875 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 593
+  },
+  "E/W velocity 1 MSB": {
+    "type": "BNR",
+    "word": 132,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4096 to 4094 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 594
+  },
+  "E/W velocity 2 LSB": {
+    "type": "BNR",
+    "word": 900,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 1.875 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 595
+  },
+  "E/W velocity 2 MSB": {
+    "type": "BNR",
+    "word": 388,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4096 to 4094 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 596
+  },
+  "FCU Channel 1 configuration": {
+    "type": "",
+    "word": 77,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 597
+  },
+  "FCU Channel 2 configuration": {
+    "type": "",
+    "word": 74,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1410
+  },
+  "FD Alert": {
+    "type": "",
+    "word": 842,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1411
+  },
+  "FDAU BITE part 1 (bits 12-1)": {
+    "type": "",
+    "word": 321,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 601
+  },
+  "FDAU BITE part 1 (bits 24-13)": {
+    "type": "",
+    "word": 321,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 602
+  },
+  "FDAU BITE part 1 (bits 32-25)": {
+    "type": "",
+    "word": 321,
+    "msb": 8,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 603
+  },
+  "FDAU BITE part 2 (bits 12-1)": {
+    "type": "",
+    "word": 321,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 604
+  },
+  "FMS Estimated Position Error 1 LSB": {
+    "type": "BNR",
+    "word": 553,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 14.016 m",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 605
+  },
+  "FMS Estimated Position Error 1 MSB": {
+    "type": "BNR",
+    "word": 41,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-29632 to 29617.53 m",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 606
+  },
+  "FMS Estimated Position Error 2 LSB": {
+    "type": "BNR",
+    "word": 809,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 14.016 m",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 607
+  },
+  "FMS Estimated Position Error 2 MSB": {
+    "type": "BNR",
+    "word": 397,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-29632 to 29617.53 m",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 608
+  },
+  "Frame Counter": {
+    "type": "BNR",
+    "word": 65,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 609
+  },
+  "FWA Primary/Backup": {
+    "type": "",
+    "word": 565,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1204
+  },
+  "GPS1 altitude (LSB)": {
+    "type": "BNR",
+    "word": 516,
+    "msb": 9,
+    "lsb": 1,
+    "range": "0 to 64 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 612
+  },
+  "GPS1 altitude (MSB)": {
+    "type": "BNR",
+    "word": 4,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-131072 to 131008 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 613
+  },
+  "GPS2 altitude (LSB)": {
+    "type": "BNR",
+    "word": 772,
+    "msb": 9,
+    "lsb": 1,
+    "range": "0 to 64 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 614
+  },
+  "GPS2 altitude (MSB)": {
+    "type": "BNR",
+    "word": 260,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-131072 to 131008 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 615
+  },
+  "Gross Weight 1": {
+    "type": "BNR",
+    "word": 3,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 81900 Kg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 616
+  },
+  "Gross Weight 2": {
+    "type": "BNR",
+    "word": 387,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 81900 Kg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1223
+  },
+  "HFOM 1 LSB": {
+    "type": "BNR",
+    "word": 685,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 0.003843 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 618
+  },
+  "HFOM 1 MSB": {
+    "type": "BNR",
+    "word": 173,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.99507 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 619
+  },
+  "HFOM 2 LSB": {
+    "type": "BNR",
+    "word": 941,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 0.003843 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 620
+  },
+  "HFOM 2 MSB": {
+    "type": "BNR",
+    "word": 429,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.99507 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 621
+  },
+  "HIL 1 LSB": {
+    "type": "BNR",
+    "word": 557,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 0.003843 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 622
+  },
+  "HIL 1 MSB": {
+    "type": "BNR",
+    "word": 45,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.99507 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 623
+  },
+  "HIL 2 LSB": {
+    "type": "BNR",
+    "word": 813,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 0.003843 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 624
+  },
+  "HIL 2 MSB": {
+    "type": "BNR",
+    "word": 301,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.99507 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 625
+  },
+  "Hot Emergency Bat Bus": {
+    "type": "BNR",
+    "word": 180,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 31.99219 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1259
+  },
+  "HOT Main Bat. Bus 1B": {
+    "type": "",
+    "word": 194,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 627
+  },
+  "HSI Coupling": {
+    "type": "",
+    "word": 885,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 629
+  },
+  "Increase Speed": {
+    "type": "",
+    "word": 565,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 630
+  },
+  "Lateral deviation from FMS 1": {
+    "type": "BNR",
+    "word": 357,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32752 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1042
+  },
+  "Lateral deviation from FMS 2": {
+    "type": "BNR",
+    "word": 421,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32752 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1043
+  },
+  "Mach Number 1 LSB": {
+    "type": "BNR",
+    "word": 681,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 0.001",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 633
+  },
+  "Mach Number 1 MSB": {
+    "type": "BNR",
+    "word": 169,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4.096",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 634
+  },
+  "Mach Number 2 LSB": {
+    "type": "BNR",
+    "word": 937,
+    "msb": 4,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 635
+  },
+  "Mach Number 2 MSB": {
+    "type": "BNR",
+    "word": 425,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 636
+  },
+  "MFC BITE Display 1": {
+    "type": "",
+    "word": 514,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1001
+  },
+  "MFC BITE Display 2": {
+    "type": "",
+    "word": 514,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1002
+  },
+  "MFC BITE Display 4": {
+    "type": "",
+    "word": 514,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1003
+  },
+  "MFC BITE Display 8": {
+    "type": "",
+    "word": 514,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1004
+  },
+  "MW T.O Config": {
+    "type": "",
+    "word": 633,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 641
+  },
+  "MWA429Int1 (bits 12-1)": {
+    "type": "",
+    "word": 449,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 642
+  },
+  "MWA429Int1 (bits 24-13)": {
+    "type": "",
+    "word": 449,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 643
+  },
+  "MWA429Int2 (bits 12-1)": {
+    "type": "",
+    "word": 513,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 644
+  },
+  "MWA429Int2 (bits 24-13)": {
+    "type": "",
+    "word": 513,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 645
+  },
+  "MWA429out (bits 12-1)": {
+    "type": "",
+    "word": 386,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 646
+  },
+  "MWA429Port1 (bits 12-1)": {
+    "type": "",
+    "word": 513,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 647
+  },
+  "MWA429Port1 (bits 24-13)": {
+    "type": "",
+    "word": 513,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 648
+  },
+  "MWA429Port2 (bits 12-1)": {
+    "type": "",
+    "word": 577,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 649
+  },
+  "MWA429Port2 (bits 24-13)": {
+    "type": "",
+    "word": 577,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 650
+  },
+  "MWANALOG (bits 12-1)": {
+    "type": "",
+    "word": 385,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 651
+  },
+  "MWANALOG (bits 24-13)": {
+    "type": "",
+    "word": 385,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 652
+  },
+  "MWDIS1 (bits 12-1)": {
+    "type": "",
+    "word": 449,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 653
+  },
+  "MWDIS2 (bits 12-1)": {
+    "type": "",
+    "word": 449,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 654
+  },
+  "MWDOT (bits 12-1)": {
+    "type": "",
+    "word": 641,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 655
+  },
+  "MWFREQ (bits 12-1)": {
+    "type": "",
+    "word": 641,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 656
+  },
+  "MWLOAD (bits 12-1)": {
+    "type": "",
+    "word": 577,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 657
+  },
+  "MWMPC (bits 12-1)": {
+    "type": "",
+    "word": 641,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 658
+  },
+  "MWMPC (bits 24-13)": {
+    "type": "",
+    "word": 641,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 659
+  },
+  "MWRCDR (bits 12-1)": {
+    "type": "",
+    "word": 385,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 660
+  },
+  "MWRCDR (bits 24-13)": {
+    "type": "",
+    "word": 385,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 661
+  },
+  "MWSerInt (bits 12-1)": {
+    "type": "",
+    "word": 577,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 662
+  },
+  "N/S velocity 1 LSB": {
+    "type": "BNR",
+    "word": 580,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 1.875 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1420
+  },
+  "N/S velocity 1 MSB": {
+    "type": "BNR",
+    "word": 68,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4096 to 4094 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 664
+  },
+  "N/S velocity 2 LSB": {
+    "type": "BNR",
+    "word": 836,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 1.875 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 665
+  },
+  "N/S velocity 2 MSB": {
+    "type": "BNR",
+    "word": 324,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4096 to 4094 Kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 666
+  },
+  "ND range": {
+    "type": "",
+    "word": 37,
+    "msb": 3,
+    "lsb": 1,
+    "range": "-",
+    "rate": 0.25,
+    "subframe": "1 to 4",
+    "row": 670
+  },
+  "Oil pressure 1": {
+    "type": "BNR",
+    "word": 829,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-200 to 199.95 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 984
+  },
+  "Oil pressure 2": {
+    "type": "BNR",
+    "word": 893,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-200 to 199.95 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 985
+  },
+  "Oil temperature 1": {
+    "type": "BNR",
+    "word": 697,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-200 to 199.902 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 673
+  },
+  "Oil temperature 2": {
+    "type": "BNR",
+    "word": 761,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-200 to 199.902 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 674
+  },
+  "PACK AIR FLOW 1": {
+    "type": "",
+    "word": 693,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 675
+  },
+  "PACK AIR FLOW 2": {
+    "type": "",
+    "word": 693,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 676
+  },
+  "Pitch angle LSB": {
+    "type": "BNR",
+    "word": 242,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 0.08789 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 677
+  },
+  "Pitch angle MSB": {
+    "type": "BNR",
+    "word": 240,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 678
+  },
+  "Propeller Brake lock": {
+    "type": "",
+    "word": 765,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 679
+  },
+  "Propeller Brake unlock": {
+    "type": "",
+    "word": 127,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 680
+  },
+  "Remote Print Button (RPB)": {
+    "type": "",
+    "word": 64,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 681
+  },
+  "Roll angle LSB": {
+    "type": "BNR",
+    "word": 242,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 0.082395 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 682
+  },
+  "Roll angle MSB": {
+    "type": "BNR",
+    "word": 236,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.912 deg",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1337
+  },
+  "S/W P/N CODE part 1": {
+    "type": "",
+    "word": 65,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 684
+  },
+  "S/W P/N CODE part 2": {
+    "type": "",
+    "word": 165,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095",
+    "rate": 0.25,
+    "subframe": "4.0",
+    "row": 685
+  },
+  "Standard altitude LSB": {
+    "type": "BNR",
+    "word": 60,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 63 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 686
+  },
+  "Standard altitude MSB": {
+    "type": "BNR",
+    "word": 58,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-131072 to 131008 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 687
+  },
+  "TCS Active": {
+    "type": "",
+    "word": 792,
+    "msb": 6,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1438
+  },
+  "Temperature gauge 1": {
+    "type": "BNR",
+    "word": 238,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 479.88 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 690
+  },
+  "Temperature gauge 2": {
+    "type": "BNR",
+    "word": 244,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 479.88 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 691
+  },
+  "Total pressure LSB": {
+    "type": "BNR",
+    "word": 642,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 0.984375 hPa",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1310
+  },
+  "Total pressure MSB": {
+    "type": "BNR",
+    "word": 333,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-2048 to 2047 hPa",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1311
+  },
+  "Trailing Edge Flaps Assym": {
+    "type": "",
+    "word": 629,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1181
+  },
+  "Trim Alert": {
+    "type": "",
+    "word": 853,
+    "msb": 12,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 696
+  },
+  "True Track Angle 1 LSB": {
+    "type": "BNR",
+    "word": 708,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 0.082395 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 697
+  },
+  "True Track Angle 1 MSB": {
+    "type": "BNR",
+    "word": 196,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.912 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 698
+  },
+  "True Track Angle 2 LSB": {
+    "type": "BNR",
+    "word": 964,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 0.082395 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 699
+  },
+  "True Track Angle 2 MSB": {
+    "type": "BNR",
+    "word": 452,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.912 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 700
+  },
+  "Vertical deviation from FMS 1": {
+    "type": "BNR",
+    "word": 216,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32752 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1439
+  },
+  "Vertical deviation from FMS 2": {
+    "type": "BNR",
+    "word": 226,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32752 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 702
+  },
+  "Vertical Rate 1 LSB": {
+    "type": "BNR",
+    "word": 172,
+    "msb": 9,
+    "lsb": 12,
+    "range": "0 to 15 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1300
+  },
+  "Vertical Rate 1 MSB": {
+    "type": "BNR",
+    "word": 44,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 32768 to32752 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1301
+  },
+  "Vertical Rate 2 LSB": {
+    "type": "BNR",
+    "word": 172,
+    "msb": 8,
+    "lsb": 5,
+    "range": "0 to 15 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1302
+  },
+  "Vertical Rate 2 MSB": {
+    "type": "BNR",
+    "word": 108,
+    "msb": 12,
+    "lsb": 1,
+    "range": "- 32768 to32752 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1303
+  },
+  "VFOM 1 LSB": {
+    "type": "BNR",
+    "word": 621,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 7.875 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 707
+  },
+  "VFOM 1 MSB": {
+    "type": "BNR",
+    "word": 109,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32760 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 708
+  },
+  "VFOM 2 LSB": {
+    "type": "BNR",
+    "word": 877,
+    "msb": 6,
+    "lsb": 1,
+    "range": "0 to 7.875 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 709
+  },
+  "VFOM 2 MSB": {
+    "type": "BNR",
+    "word": 365,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32760 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 710
+  },
+  "X Feed Valve Position": {
+    "type": "",
+    "word": 693,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 711
+  },
+  "Cabin Pressure": {
+    "type": "BNR",
+    "word": 110,
+    "msb": 12,
+    "lsb": 1,
+    "range": "2.5 to 17.5 PSI",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 712
+  },
+  "Super Boost": {
+    "type": "",
+    "word": 64,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 713
+  },
+  "GPS1 ETA at alternate - Hours": {
+    "type": "BNR",
+    "word": 309,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 23 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 715
+  },
+  "GPS1 ETA at alternate - Min": {
+    "type": "BNR",
+    "word": 553,
+    "msb": 11,
+    "lsb": 6,
+    "range": "0 to 59 mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 716
+  },
+  "GPS1 ETA at destination - Hours": {
+    "type": "BNR",
+    "word": 129,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 23 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 717
+  },
+  "GPS1 ETA at destination - Min": {
+    "type": "BNR",
+    "word": 130,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 59 mn",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 718
+  },
+  "GPS1 Horizontal integrity limit at ALTN": {
+    "type": "BNR",
+    "word": 319,
+    "msb": 12,
+    "lsb": 3,
+    "range": "0 to 15.9844 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 719
+  },
+  "GPS1 Horizontal integrity limit at DEST": {
+    "type": "BNR",
+    "word": 61,
+    "msb": 12,
+    "lsb": 3,
+    "range": "0 to 15.9844 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 720
+  },
+  "GPS1 vertical integrity limit at ALTN": {
+    "type": "BNR",
+    "word": 426,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 32752 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 721
+  },
+  "GPS1 vertical integrity limit at DEST": {
+    "type": "BNR",
+    "word": 35,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 32752 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 722
+  },
+  "AP Parity (GPS1)": {
+    "type": "",
+    "word": 77,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1147
+  },
+  "AP Select (GPS1)": {
+    "type": "",
+    "word": 77,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1148
+  },
+  "GPS_SENSOR_OP_MODE (GPS1)": {
+    "type": "",
+    "word": 833,
+    "msb": 12,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 725
+  },
+  "GPS1 H echoes sequence bit received from FMS at ALTN": {
+    "type": "",
+    "word": 135,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1207
+  },
+  "GPS1 H echoes sequence bit received from FMS at DEST": {
+    "type": "",
+    "word": 373,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 727
+  },
+  "GPS1 H integrity sequence counter at ALTN": {
+    "type": "",
+    "word": 445,
+    "msb": 11,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 728
+  },
+  "GPS1 H integrity sequence counter at DEST": {
+    "type": "",
+    "word": 633,
+    "msb": 12,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 729
+  },
+  "GPS1 H PRAIM unavailable at ALTN": {
+    "type": "",
+    "word": 135,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1208
+  },
+  "GPS1 H PRAIM unavailable at DEST": {
+    "type": "",
+    "word": 373,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 731
+  },
+  "GPS1 H requested FMS SDI at ALTN": {
+    "type": "",
+    "word": 842,
+    "msb": 8,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1212
+  },
+  "GPS1 H requested FMS SDI at DEST": {
+    "type": "",
+    "word": 742,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1213
+  },
+  "GPS1 RAIM FDE Availability Flag at ALTN": {
+    "type": "",
+    "word": 135,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1209
+  },
+  "GPS1 RAIM FDE Availability Flag at DEST": {
+    "type": "",
+    "word": 373,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 735
+  },
+  "GPS1 V echoes sequence bit received from FMS at ALTN": {
+    "type": "",
+    "word": 629,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1022
+  },
+  "GPS1 V echoes sequence bit received from FMS at DEST": {
+    "type": "",
+    "word": 63,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1210
+  },
+  "GPS1 V integrity sequence counter at ALTN": {
+    "type": "",
+    "word": 629,
+    "msb": 9,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1023
+  },
+  "GPS1 V integrity sequence counter at DEST": {
+    "type": "",
+    "word": 509,
+    "msb": 12,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 739
+  },
+  "GPS1 V PRAIM unavailable at ALTN": {
+    "type": "",
+    "word": 426,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 740
+  },
+  "GPS1 V PRAIM unavailable at DEST": {
+    "type": "",
+    "word": 63,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1211
+  },
+  "GPS1 V requested FMS SDI at ALTN": {
+    "type": "",
+    "word": 629,
+    "msb": 11,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1024
+  },
+  "GPS1 V requested FMS SDI at DEST": {
+    "type": "",
+    "word": 257,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 743
+  },
+  "Message CRC (GPS1)": {
+    "type": "",
+    "word": 621,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 744
+  },
+  "GPS2 ETA at alternate - Hours": {
+    "type": "BNR",
+    "word": 362,
+    "msb": 12,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1413
+  },
+  "GPS2 ETA at alternate - Min": {
+    "type": "BNR",
+    "word": 557,
+    "msb": 11,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 747
+  },
+  "GPS2 ETA at destination - Hours": {
+    "type": "BNR",
+    "word": 253,
+    "msb": 12,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 748
+  },
+  "GPS2 ETA at destination - Min": {
+    "type": "BNR",
+    "word": 189,
+    "msb": 11,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 749
+  },
+  "GPS2 Horizontal integrity limit at ALTN": {
+    "type": "BNR",
+    "word": 323,
+    "msb": 12,
+    "lsb": 3,
+    "range": "0 to 15.9844 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 750
+  },
+  "GPS2 Horizontal integrity limit at DEST": {
+    "type": "BNR",
+    "word": 63,
+    "msb": 12,
+    "lsb": 3,
+    "range": "0 to 15.9844 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 751
+  },
+  "GPS2 vertical integrity limit at ALTN": {
+    "type": "BNR",
+    "word": 687,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 32752 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1219
+  },
+  "GPS2 vertical integrity limit at DEST": {
+    "type": "BNR",
+    "word": 330,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 32752 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1222
+  },
+  "AP Parity (GPS2)": {
+    "type": "",
+    "word": 771,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1149
+  },
+  "AP Select (GPS2)": {
+    "type": "",
+    "word": 771,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1150
+  },
+  "GPS_SENSOR_OP_MODE (GPS2)": {
+    "type": "",
+    "word": 897,
+    "msb": 12,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 756
+  },
+  "GPS2 H echoes sequence bit received from FMS at ALTN": {
+    "type": "",
+    "word": 771,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1214
+  },
+  "GPS2 H echoes sequence bit received from FMS at DEST": {
+    "type": "",
+    "word": 377,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 758
+  },
+  "GPS2 H integrity sequence counter at ALTN": {
+    "type": "",
+    "word": 514,
+    "msb": 11,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1028
+  },
+  "GPS2 H integrity sequence counter at DEST": {
+    "type": "",
+    "word": 772,
+    "msb": 12,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 760
+  },
+  "GPS2 H PRAIM unavailable at ALTN": {
+    "type": "",
+    "word": 771,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1215
+  },
+  "GPS2 H PRAIM unavailable at DEST": {
+    "type": "",
+    "word": 377,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 762
+  },
+  "GPS2 H requested FMS SDI at ALTN": {
+    "type": "",
+    "word": 771,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1221
+  },
+  "GPS2 H requested FMS SDI at DEST": {
+    "type": "",
+    "word": 530,
+    "msb": 2,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 764
+  },
+  "GPS2 RAIM FDE Availability Flag at ALTN": {
+    "type": "",
+    "word": 771,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1216
+  },
+  "GPS2 RAIM FDE Availability Flag at DEST": {
+    "type": "",
+    "word": 377,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 766
+  },
+  "GPS2 V echoes sequence bit received from FMS at ALTN": {
+    "type": "",
+    "word": 842,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1217
+  },
+  "GPS2 V echoes sequence bit received from FMS at DEST": {
+    "type": "",
+    "word": 515,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1026
+  },
+  "GPS2 V integrity sequence counter at ALTN": {
+    "type": "",
+    "word": 82,
+    "msb": 9,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1027
+  },
+  "GPS2 V integrity sequence counter at DEST": {
+    "type": "",
+    "word": 515,
+    "msb": 8,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1029
+  },
+  "GPS2 V PRAIM unavailable at ALTN": {
+    "type": "",
+    "word": 687,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1220
+  },
+  "GPS2 V PRAIM unavailable at DEST": {
+    "type": "",
+    "word": 515,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1030
+  },
+  "GPS2 V requested FMS SDI at ALTN": {
+    "type": "",
+    "word": 842,
+    "msb": 10,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1218
+  },
+  "GPS2 V requested FMS SDI at DEST": {
+    "type": "",
+    "word": 515,
+    "msb": 10,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1032
+  },
+  "Message CRC (GPS2)": {
+    "type": "",
+    "word": 685,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 775
+  },
+  "Minimum Decision Altitude Left (LSB)": {
+    "type": "BNR",
+    "word": 736,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 1.875 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1354
+  },
+  "Minimum Decision Altitude Left (MSB)": {
+    "type": "BNR",
+    "word": 672,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1355
+  },
+  "Minimum Decision Altitude Right (LSB)": {
+    "type": "BNR",
+    "word": 921,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 1.875 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1356
+  },
+  "Minimum Decision Altitude Right (MSB)": {
+    "type": "BNR",
+    "word": 341,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1357
+  },
+  "Required Navigation Performance from FMS1 (LSB)": {
+    "type": "BNR",
+    "word": 223,
+    "msb": 8,
+    "lsb": 5,
+    "range": "0 to 0.029297 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 781
+  },
+  "Required Navigation Performance from FMS1 (MSB)": {
+    "type": "BNR",
+    "word": 602,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 127.96875 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1365
+  },
+  "Required Navigation Performance from FMS2 (LSB)": {
+    "type": "BNR",
+    "word": 233,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 0.029297 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 783
+  },
+  "Required Navigation Performance from FMS2 (MSB)": {
+    "type": "BNR",
+    "word": 31,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 127.96875 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 784
+  },
+  "Vertical Speed FMS1 (LSB)": {
+    "type": "BNR",
+    "word": 176,
+    "msb": 9,
+    "lsb": 7,
+    "range": "0 to 7 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1296
+  },
+  "Vertical Speed FMS1 (MSB)": {
+    "type": "BNR",
+    "word": 48,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-16384 to 16376 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1297
+  },
+  "Vertical Speed FMS2 (LSB)": {
+    "type": "BNR",
+    "word": 176,
+    "msb": 12,
+    "lsb": 10,
+    "range": "0 to 7 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1298
+  },
+  "Vertical Speed FMS2 (MSB)": {
+    "type": "BNR",
+    "word": 112,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-16384 to 16376 ft/mn",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1299
+  },
+  "NAV SOURCE LEFT (CAC1)": {
+    "type": "",
+    "word": 344,
+    "msb": 4,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1421
+  },
+  "NAV SOURCE LEFT (CAC2)": {
+    "type": "",
+    "word": 354,
+    "msb": 4,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 790
+  },
+  "NAV SOURCE RIGHT (CAC1)": {
+    "type": "",
+    "word": 984,
+    "msb": 4,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1422
+  },
+  "NAV SOURCE RIGHT (CAC2)": {
+    "type": "",
+    "word": 994,
+    "msb": 4,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 792
+  },
+  "DH_MDA Select left": {
+    "type": "",
+    "word": 193,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 793
+  },
+  "DH_MDA Select right": {
+    "type": "",
+    "word": 193,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 794
+  },
+  "Angular lateral deviation GPS1 (LSB)": {
+    "type": "BNR",
+    "word": 18,
+    "msb": 1,
+    "lsb": 1,
+    "range": "0 to 0.000097656 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1009
+  },
+  "Angular lateral deviation GPS1 (MSB)": {
+    "type": "BNR",
+    "word": 622,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.4 to 0.3998 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1140
+  },
+  "Angular vertical deviation GPS1 (LSB)": {
+    "type": "BNR",
+    "word": 514,
+    "msb": 12,
+    "lsb": 12,
+    "range": "0 to 0.0001953 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1205
+  },
+  "Angular vertical deviation GPS1 (MSB)": {
+    "type": "BNR",
+    "word": 194,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.8 to 0.7996 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1142
+  },
+  "Distance to threshold GPS1 (LSB)": {
+    "type": "BNR",
+    "word": 218,
+    "msb": 4,
+    "lsb": 1,
+    "range": "0 to 0.1172 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 800
+  },
+  "Distance to threshold GPS1 (MSB)": {
+    "type": "BNR",
+    "word": 96,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 511.875 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 801
+  },
+  "Angular lateral deviation GPS2 (LSB)": {
+    "type": "BNR",
+    "word": 18,
+    "msb": 2,
+    "lsb": 2,
+    "range": "0 to 0.000097656 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1011
+  },
+  "Angular lateral deviation GPS2 (MSB)": {
+    "type": "BNR",
+    "word": 874,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.4 to 0.3998 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1141
+  },
+  "Angular vertical deviation GPS2 (LSB)": {
+    "type": "BNR",
+    "word": 129,
+    "msb": 2,
+    "lsb": 2,
+    "range": "0 to 0.0001953 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1206
+  },
+  "Angular vertical deviation GPS2 (MSB)": {
+    "type": "BNR",
+    "word": 962,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-0.8 to 0.7996 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1143
+  },
+  "Distance to threshold GPS2 (LSB)": {
+    "type": "BNR",
+    "word": 218,
+    "msb": 5,
+    "lsb": 8,
+    "range": "0 to 0.1172 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 806
+  },
+  "Distance to threshold GPS2 (MSB)": {
+    "type": "BNR",
+    "word": 922,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 511.875 Nm",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1167
+  },
+  "Current Level Of Service vs HAL (GPS1)": {
+    "type": "",
+    "word": 621,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 808
+  },
+  "Current Level Of Service vs VAL (GPS1)": {
+    "type": "",
+    "word": 621,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 809
+  },
+  "FAS Data Block CRC (GPS1)": {
+    "type": "",
+    "word": 621,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 810
+  },
+  "Current Level Of Service vs HAL (GPS2)": {
+    "type": "",
+    "word": 685,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 811
+  },
+  "Current Level Of Service vs VAL (GPS2)": {
+    "type": "",
+    "word": 685,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 812
+  },
+  "FAS Data Block CRC (GPS2)": {
+    "type": "",
+    "word": 685,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 813
+  },
+  "Predictive HPL comparison with HAL (GPS1)": {
+    "type": "",
+    "word": 621,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 814
+  },
+  "Predictive VPL comparison with VAL (GPS1)": {
+    "type": "",
+    "word": 621,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 815
+  },
+  "Predictive HPL comparison with HAL (GPS2)": {
+    "type": "",
+    "word": 685,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 816
+  },
+  "Predictive VPL comparison with VAL (GPS2)": {
+    "type": "",
+    "word": 685,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 817
+  },
+  "FMS1 Deviation Display Mode": {
+    "type": "",
+    "word": 249,
+    "msb": 11,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 818
+  },
+  "FMS2 Deviation Display Mode": {
+    "type": "",
+    "word": 384,
+    "msb": 11,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 819
+  },
+  "Level Off Altitude target FMS1 (LSB)": {
+    "type": "BNR",
+    "word": 809,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 31 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 821
+  },
+  "Level Off Altitude target FMS1 (MSB)": {
+    "type": "BNR",
+    "word": 316,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-65536 to 65504 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1369
+  },
+  "Level Off Altitude target FMS2 (LSB)": {
+    "type": "BNR",
+    "word": 765,
+    "msb": 7,
+    "lsb": 3,
+    "range": "0 to 31 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 823
+  },
+  "Level Off Altitude target FMS2 (MSB)": {
+    "type": "BNR",
+    "word": 106,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-65536 to 65504 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 824
+  },
+  "FMS Acceleration Command FMS1 (LSB)": {
+    "type": "BNR",
+    "word": 559,
+    "msb": 8,
+    "lsb": 6,
+    "range": "0 to 0.00097656 g",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1020
+  },
+  "FMS Acceleration Command FMS1 (MSB)": {
+    "type": "BNR",
+    "word": 47,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 3.998 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 826
+  },
+  "FMS Acceleration Command FMS2 (LSB)": {
+    "type": "BNR",
+    "word": 121,
+    "msb": 8,
+    "lsb": 6,
+    "range": "0 to 0.00097656 g",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1021
+  },
+  "FMS Acceleration Command FMS2 (MSB)": {
+    "type": "BNR",
+    "word": 48,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to 3.998 DDM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 828
+  },
+  "Vertical Path Change Alert (FMS1)": {
+    "type": "",
+    "word": 559,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1038
+  },
+  "Vertical Path Change Alert (FMS2)": {
+    "type": "",
+    "word": 121,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1039
+  },
+  "Vertical Track Alert (FMS1)": {
+    "type": "",
+    "word": 559,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1040
+  },
+  "Vertical Track Alert (FMS2)": {
+    "type": "",
+    "word": 121,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1041
+  },
+  "RNP AR mode (FMS1)": {
+    "type": "",
+    "word": 559,
+    "msb": 10,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1037
+  },
+  "RNP AR mode (FMS2)": {
+    "type": "",
+    "word": 121,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 835
+  },
+  "Fuel Quantity 1 (ATR42 Lbs)": {
+    "type": "BNR",
+    "word": 141,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Lbs",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 837
+  },
+  "Fuel Quantity 1 (ATR72 Lbs)": {
+    "type": "BNR",
+    "word": 141,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Lbs",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 838
+  },
+  "Fuel Quantity 2 (ATR42 Lbs)": {
+    "type": "BNR",
+    "word": 138,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Lbs",
+    "rate": 0.25,
+    "subframe": "1.0",
+    "row": 1381
+  },
+  "Fuel Quantity 2 (ATR72 Lbs)": {
+    "type": "BNR",
+    "word": 138,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 Lbs",
+    "rate": 0.25,
+    "subframe": "3.0",
+    "row": 1382
+  },
+  "TAWS alert: Terrain obstacle inhibit": {
+    "type": "",
+    "word": 640,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 844
+  },
+  "TAWS alert: Terrain awareness inop": {
+    "type": "",
+    "word": 640,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 847
+  },
+  "TAWS alert: Terrain display discrete": {
+    "type": "",
+    "word": 640,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 850
+  },
+  "Detection_Red_Warning_56: EVS APP": {
+    "type": "",
+    "word": 653,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 855
+  },
+  "Detection_Red_Warning_57:  LVTO": {
+    "type": "",
+    "word": 313,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 853
+  },
+  "Detection_Red_Warning_58 : HMD2 APP": {
+    "type": "",
+    "word": 381,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 857
+  },
+  "Detection_Red_Warning_57: LVTO": {
+    "type": "",
+    "word": 381,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 856
+  },
+  "HYBRID_GROUND_SPEED1": {
+    "type": "BNR",
+    "word": 826,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 511 kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1260
+  },
+  "HYBRID_HORIZONTAL_FOM1_LSB": {
+    "type": "BNR",
+    "word": 136,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 0.007690 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 859
+  },
+  "HYBRID_HORIZONTAL_FOM1_MSB": {
+    "type": "BNR",
+    "word": 963,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.9922 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1264
+  },
+  "IRS_TRUE_HEADING1": {
+    "type": "BNR",
+    "word": 163,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 359.912 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 861
+  },
+  "HYBRID_TRACK_ANGLE_TRUE1": {
+    "type": "BNR",
+    "word": 166,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 862
+  },
+  "IRS_ROLL_ANGLE1": {
+    "type": "BNR",
+    "word": 380,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1336
+  },
+  "IRS_PITCH_ANGLE1": {
+    "type": "BNR",
+    "word": 170,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 864
+  },
+  "IRS_BODY_LONG_ACCELERATION1": {
+    "type": "BNR",
+    "word": 707,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 G",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1156
+  },
+  "IRS_BODY_LAT_ACCELERATION1": {
+    "type": "BNR",
+    "word": 175,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 G",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 866
+  },
+  "BARO_INERTIAL_VERT_SPEED1_MSB": {
+    "type": "BNR",
+    "word": 682,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to  -32752 ft/min",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1151
+  },
+  "IRS_BODY_NORM_ACCELERATION1": {
+    "type": "BNR",
+    "word": 686,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 G",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1157
+  },
+  "HYBRID_PRESENT_POS_LAT1_MSB": {
+    "type": "BNR",
+    "word": 405,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 970
+  },
+  "HYBRID_PRESENT_POS_LONG1_MSB": {
+    "type": "BNR",
+    "word": 409,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 973
+  },
+  "HYBRID_PRESENT_POS_LAT1_LSB": {
+    "type": "BNR",
+    "word": 419,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.1756 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 971
+  },
+  "HYBRID_PRESENT_POS_LONG1_LSB": {
+    "type": "BNR",
+    "word": 422,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.1756 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 974
+  },
+  "HYBRID_PRESENT_POS_LAT_FINE1": {
+    "type": "BNR",
+    "word": 544,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.00008574 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1267
+  },
+  "HYBRID_PRESENT_POS_LONG_FINE1": {
+    "type": "BNR",
+    "word": 410,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.00008574 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 975
+  },
+  "BARO_INERTIAL_VERT_SPEED1_LSB": {
+    "type": "BNR",
+    "word": 485,
+    "msb": 12,
+    "lsb": 10,
+    "range": "0 to 6 ft/min",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 875
+  },
+  "IR_MODE1": {
+    "type": "",
+    "word": 703,
+    "msb": 12,
+    "lsb": 9,
+    "range": "0 to 6 ft/min",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 876
+  },
+  "HYBRID_HOR_INTEGRITY_LIMIT1 (MSB)": {
+    "type": "BNR",
+    "word": 800,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.9922 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 877
+  },
+  "HYBRID_GROUND_SPEED2": {
+    "type": "BNR",
+    "word": 124,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 511 kts",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 878
+  },
+  "HYBRID_HOR_INTEGRITY_LIMIT2 (MSB)": {
+    "type": "BNR",
+    "word": 131,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.9922 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 879
+  },
+  "HYBRID_HORIZONTAL_FOM2_MSB": {
+    "type": "BNR",
+    "word": 397,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 15.9922 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1265
+  },
+  "IRS_TRUE_HEADING2": {
+    "type": "BNR",
+    "word": 314,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 359.912 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1312
+  },
+  "HYBRID_TRACK_ANGLE_TRUE2": {
+    "type": "BNR",
+    "word": 188,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 882
+  },
+  "IRS_ROLL_ANGLE2": {
+    "type": "BNR",
+    "word": 195,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 883
+  },
+  "IRS_PITCH_ANGLE2": {
+    "type": "BNR",
+    "word": 706,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1366
+  },
+  "HYBRID_HORIZONTAL_FOM2_LSB": {
+    "type": "BNR",
+    "word": 456,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 0.007690 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1261
+  },
+  "IRS_BODY_LONG_ACCELERATION2": {
+    "type": "BNR",
+    "word": 898,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 G",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1158
+  },
+  "IRS_BODY_LAT_ACCELERATION2": {
+    "type": "BNR",
+    "word": 671,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 G",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1159
+  },
+  "BARO_INERTIAL_VERT_SPEED2_MSB": {
+    "type": "BNR",
+    "word": 991,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to  -32752 ft/min",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1152
+  },
+  "IRS_BODY_NORM_ACCELERATION2": {
+    "type": "BNR",
+    "word": 927,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 G",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1160
+  },
+  "HYBRID_PRESENT_POS_LAT2_MSB": {
+    "type": "BNR",
+    "word": 415,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 976
+  },
+  "HYBRID_PRESENT_POS_LONG2_MSB": {
+    "type": "BNR",
+    "word": 431,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 979
+  },
+  "HYBRID_PRESENT_POS_LAT2_LSB": {
+    "type": "BNR",
+    "word": 571,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.1756 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1266
+  },
+  "HYBRID_PRESENT_POS_LONG2_LSB": {
+    "type": "BNR",
+    "word": 434,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.1756 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 980
+  },
+  "HYBRID_PRESENT_POS_LAT_FINE2": {
+    "type": "BNR",
+    "word": 416,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.00008574 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 978
+  },
+  "HYBRID_PRESENT_POS_LONG_FINE2": {
+    "type": "BNR",
+    "word": 746,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.00008574 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1271
+  },
+  "IR_MODE2": {
+    "type": "",
+    "word": 959,
+    "msb": 12,
+    "lsb": 9,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 896
+  },
+  "BARO_INERTIAL_VERT_SPEED2_LSB": {
+    "type": "BNR",
+    "word": 1013,
+    "msb": 12,
+    "lsb": 10,
+    "range": "0 to 6 ft/min",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 897
+  },
+  "SVS Position source selection": {
+    "type": "",
+    "word": 38,
+    "msb": 12,
+    "lsb": 10,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 899
+  },
+  "SVS status": {
+    "type": "",
+    "word": 38,
+    "msb": 9,
+    "lsb": 7,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 901
+  },
+  "SVS loss status": {
+    "type": "",
+    "word": 38,
+    "msb": 6,
+    "lsb": 6,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 903
+  },
+  "SVS DGD status": {
+    "type": "",
+    "word": 38,
+    "msb": 5,
+    "lsb": 5,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 905
+  },
+  "SVS Check database status": {
+    "type": "",
+    "word": 38,
+    "msb": 4,
+    "lsb": 4,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 907
+  },
+  "LVTO_CUE_POSITION1": {
+    "type": "",
+    "word": 122,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1367
+  },
+  "SKYLENS_SVS_RANGE1": {
+    "type": "",
+    "word": 543,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 80 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1313
+  },
+  "EFVS_DH1": {
+    "type": "BNR",
+    "word": 154,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 910
+  },
+  "FPV_LATERAL_POSITION1": {
+    "type": "BNR",
+    "word": 234,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 911
+  },
+  "FPV_VERTICAL_POSITION1": {
+    "type": "BNR",
+    "word": 239,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 912
+  },
+  "HMD pitch command1": {
+    "type": "BNR",
+    "word": 938,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1182
+  },
+  "HMD roll command 1": {
+    "type": "BNR",
+    "word": 570,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1183
+  },
+  "Skylens online": {
+    "type": "",
+    "word": 394,
+    "msb": 1,
+    "lsb": 1,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1315
+  },
+  "Skylens HMD Connected": {
+    "type": "",
+    "word": 394,
+    "msb": 2,
+    "lsb": 2,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1317
+  },
+  "Skylens EVS": {
+    "type": "",
+    "word": 394,
+    "msb": 3,
+    "lsb": 3,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1319
+  },
+  "Skylens SVS": {
+    "type": "",
+    "word": 394,
+    "msb": 4,
+    "lsb": 4,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1321
+  },
+  "Skylens CVS": {
+    "type": "",
+    "word": 394,
+    "msb": 5,
+    "lsb": 5,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1323
+  },
+  "LVTO": {
+    "type": "",
+    "word": 394,
+    "msb": 6,
+    "lsb": 6,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1325
+  },
+  "Synthetic Runway Displayed": {
+    "type": "",
+    "word": 394,
+    "msb": 7,
+    "lsb": 7,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1327
+  },
+  "Flare Prompt Displayed": {
+    "type": "",
+    "word": 394,
+    "msb": 8,
+    "lsb": 8,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1329
+  },
+  "EVS NUC Active": {
+    "type": "",
+    "word": 394,
+    "msb": 9,
+    "lsb": 9,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1331
+  },
+  "EVS Anti Ice Active": {
+    "type": "",
+    "word": 394,
+    "msb": 10,
+    "lsb": 10,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1333
+  },
+  "HMD CAT2": {
+    "type": "",
+    "word": 394,
+    "msb": 11,
+    "lsb": 11,
+    "range": "N/A",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1335
+  },
+  "LVTO_CUE_POSITION2": {
+    "type": "",
+    "word": 378,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-4 to +4 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1368
+  },
+  "SKYLENS_SVS_RANGE2": {
+    "type": "",
+    "word": 159,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 80 NM",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 938
+  },
+  "EFVS_DH2": {
+    "type": "",
+    "word": 160,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 4095 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 939
+  },
+  "FPV_LATERAL_POSITION2": {
+    "type": "",
+    "word": 255,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 940
+  },
+  "FPV_VERTICAL_POSITION2": {
+    "type": "",
+    "word": 259,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 941
+  },
+  "HMD pitch command 2": {
+    "type": "",
+    "word": 770,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1184
+  },
+  "HMD roll command 2": {
+    "type": "",
+    "word": 899,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 179.824 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1185
+  },
+  "IPS Left Propeller": {
+    "type": "BNR",
+    "word": 494,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 10.23 ips",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 944
+  },
+  "IPS Right Propeller": {
+    "type": "BNR",
+    "word": 558,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 10.23 ips",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 945
+  },
+  "ASAS System Status": {
+    "type": "",
+    "word": 896,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 946
+  },
+  "TCAS Suppressor Pulse Fault": {
+    "type": "",
+    "word": 832,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 947
+  },
+  "Detection_Red_Warning_59 : DOORS UNLOCK": {
+    "type": "",
+    "word": 313,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 948
+  },
+  "Detection_Red_Warning_59 :  DOORS UNLOCK": {
+    "type": "",
+    "word": 381,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 949
+  },
+  "Brake Temp Left OutBoard": {
+    "type": "BNR",
+    "word": 224,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8423 to 8418.9 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 950
+  },
+  "Brake Temp Left InBoard": {
+    "type": "BNR",
+    "word": 227,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8423 to 8418.9 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 951
+  },
+  "Brake Temp Right OutBoard": {
+    "type": "BNR",
+    "word": 230,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8423 to 8418.9 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 952
+  },
+  "Brake Temp Right InBoard": {
+    "type": "BNR",
+    "word": 444,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8423 to 8418.9 \u00b0C",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1162
+  },
+  "Baro-inertial altitude": {
+    "type": "BNR",
+    "word": 751,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32768 to 32756 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1153
+  },
+  "AHRS Baro-inertial vertical speed": {
+    "type": "BNR",
+    "word": 114,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-8192 to 8188 ft/min",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1155
+  },
+  "Latitude 1 LSB": {
+    "type": "BNR",
+    "word": 458,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.0878906 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 964
+  },
+  "Latitude 1 MSB": {
+    "type": "BNR",
+    "word": 450,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 965
+  },
+  "Latitude 2 LSB": {
+    "type": "BNR",
+    "word": 474,
+    "msb": 11,
+    "lsb": 1,
+    "range": "0 to 0.0878906 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 967
+  },
+  "Latitude 2 MSB": {
+    "type": "BNR",
+    "word": 469,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-180 to 180 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 968
+  },
+  "Latitude Fine 2": {
+    "type": "BNR",
+    "word": 288,
+    "msb": 12,
+    "lsb": 2,
+    "range": "0 to 0.000172 deg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1375
+  },
+  "Eng 2 Over Lim": {
+    "type": "",
+    "word": 394,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1409
+  },
+  "Eng 1 Over Lim": {
+    "type": "",
+    "word": 544,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1172
+  },
+  "PEC fault": {
+    "type": "",
+    "word": 821,
+    "msb": 12,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 991
+  },
+  "PFD pitch command 1": {
+    "type": "BNR",
+    "word": 834,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-25.6 to 25.5 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1363
+  },
+  "PFD pitch command 2": {
+    "type": "BNR",
+    "word": 578,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-25.6 to 25.5 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 993
+  },
+  "HMD Global Brightness (provision)": {
+    "type": "BNR",
+    "word": 600,
+    "msb": 12,
+    "lsb": 7,
+    "range": "0 to 126 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1414
+  },
+  "PFD roll command 1": {
+    "type": "BNR",
+    "word": 608,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32.768 to 32.640 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 996
+  },
+  "PFD roll command 2": {
+    "type": "BNR",
+    "word": 636,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-32.768 to 32.640 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1364
+  },
+  "HOT Main Bat. Bus 1B/2B": {
+    "type": "",
+    "word": 116,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1134
+  },
+  "Minimum Decision Altitude Left (unrestricted) (MSB)": {
+    "type": "BNR",
+    "word": 711,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-16384 to 16376 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1044
+  },
+  "Minimum Decision Altitude Left  (unrestricted) (LSB)": {
+    "type": "BNR",
+    "word": 642,
+    "msb": 5,
+    "lsb": 1,
+    "range": "0 to 7.75 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1359
+  },
+  "Minimum Decision Altitude Right  (unrestricted) (MSB)": {
+    "type": "BNR",
+    "word": 730,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-16384 to 16376 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1046
+  },
+  "Minimum Decision Altitude Right  (unrestricted) (LSB)": {
+    "type": "BNR",
+    "word": 728,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 7.75 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1423
+  },
+  "AP and/or YD disengagement causes 1 (MSB)": {
+    "type": "",
+    "word": 735,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1048
+  },
+  "AP and/or YD disengagement causes 1 (LSB)": {
+    "type": "",
+    "word": 736,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1049
+  },
+  "AP and/or YD disengagement causes 2 (MSB)": {
+    "type": "",
+    "word": 666,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1146
+  },
+  "AP and/or YD disengagement causes 2 (LSB)": {
+    "type": "",
+    "word": 745,
+    "msb": 7,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1051
+  },
+  "pitch actuator torque consolidated value": {
+    "type": "BNR",
+    "word": 806,
+    "msb": 12,
+    "lsb": 4,
+    "range": "-25.6 to 25.5 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1053
+  },
+  "yaw actuator torque consolidated value": {
+    "type": "BNR",
+    "word": 960,
+    "msb": 12,
+    "lsb": 4,
+    "range": "-25.6 to 25.5 dot",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1055
+  },
+  "LDG LMG PRI UNLK ON": {
+    "type": "",
+    "word": 345,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1370
+  },
+  "LDG NG PRI UNLK ON": {
+    "type": "",
+    "word": 345,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1371
+  },
+  "LDG RMG PRI UNLK ON": {
+    "type": "",
+    "word": 130,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1060
+  },
+  "LMG PRI DOWN LOCK OUTP": {
+    "type": "",
+    "word": 95,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1061
+  },
+  "NG PRI DOWN LOCK OUTP": {
+    "type": "",
+    "word": 95,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1062
+  },
+  "RMG PRI DOWN LOCK OUTP": {
+    "type": "",
+    "word": 99,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1063
+  },
+  "LH MAIN LDG BACK-UP IND OUTPT": {
+    "type": "",
+    "word": 99,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1064
+  },
+  "NOSE LDG BACK-UP DNLK IND OP": {
+    "type": "",
+    "word": 102,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1065
+  },
+  "RH MAIN LDG BACK-UP IND OUTPT": {
+    "type": "",
+    "word": 102,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1066
+  },
+  "LDG LMG SEC UNLK ON INDIC": {
+    "type": "",
+    "word": 323,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1067
+  },
+  "LDG NG SEC UNLK ON INDIC": {
+    "type": "",
+    "word": 323,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1068
+  },
+  "LDG RMG SEC UNLK ON INDIC": {
+    "type": "",
+    "word": 345,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1372
+  },
+  "LMG SEC DOWN LOCK OUTP": {
+    "type": "",
+    "word": 345,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1373
+  },
+  "NG SEC DOWN LOCK OUTP": {
+    "type": "",
+    "word": 330,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1374
+  },
+  "RMG SEC DOWN LOCK OUTP": {
+    "type": "",
+    "word": 345,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1072
+  },
+  "Auto-Brake / Ground Spoilers / TLU status (LSB)": {
+    "type": "",
+    "word": 392,
+    "msb": 12,
+    "lsb": 7,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1225
+  },
+  "TLU MED SPEED FAULT": {
+    "type": "",
+    "word": 392,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1226
+  },
+  "ANTI SKID LEFT INBOARD FAULT": {
+    "type": "",
+    "word": 291,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1080
+  },
+  "ANTI SKID LEFT OUTBOARD FAULT": {
+    "type": "",
+    "word": 291,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1081
+  },
+  "Auto-Brake / Ground Spoilers / TLU status (MSB)": {
+    "type": "",
+    "word": 352,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1245
+  },
+  "TLU HIGH SPEED FAULT": {
+    "type": "",
+    "word": 352,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1246
+  },
+  "TLU MED SPEED RETRACTED STOP SW": {
+    "type": "",
+    "word": 250,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1238
+  },
+  "TLU MED SPEED EXTENDED STOP SW": {
+    "type": "",
+    "word": 250,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1239
+  },
+  "GROUND SPOILERS SYSTEM FAULT": {
+    "type": "",
+    "word": 352,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1249
+  },
+  "G/S SPOILER RH  PROX SWITCH": {
+    "type": "",
+    "word": 352,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1250
+  },
+  "G/S SPOILER LH  PROX SWITCH": {
+    "type": "",
+    "word": 352,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1251
+  },
+  "G/S SOV1 COMMAND": {
+    "type": "",
+    "word": 250,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1241
+  },
+  "G/S ARM LIGHT": {
+    "type": "",
+    "word": 178,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1235
+  },
+  "G/S ARMING CONDITION": {
+    "type": "",
+    "word": 352,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1253
+  },
+  "TLU HIGH SPEED RETRACTED STOP SW": {
+    "type": "",
+    "word": 352,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1247
+  },
+  "TLU HIGH SPEED EXTENDED STOP SW": {
+    "type": "",
+    "word": 352,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1248
+  },
+  "G/S SOV2 COMMAND": {
+    "type": "",
+    "word": 352,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1252
+  },
+  "ANTI SKID OFF": {
+    "type": "",
+    "word": 250,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1242
+  },
+  "ANTI SKID RIGHT OUTBOARD FAULT": {
+    "type": "",
+    "word": 250,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1243
+  },
+  "ANTI SKID RIGHT INBOARD FAULT": {
+    "type": "",
+    "word": 250,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1244
+  },
+  "Wheel Speed Left Inboard": {
+    "type": "",
+    "word": 572,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1295
+  },
+  "Wheel Speed Left Outboard": {
+    "type": "",
+    "word": 483,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1117
+  },
+  "Wheel Speed Right Inboard": {
+    "type": "",
+    "word": 490,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1118
+  },
+  "Wheel Speed LRight Outboard": {
+    "type": "",
+    "word": 486,
+    "msb": 12,
+    "lsb": 1,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1119
+  },
+  "Boost (PW127M) / STOL ERIU status2": {
+    "type": "",
+    "word": 128,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1120
+  },
+  "Super Boost / STOL ERIU status1": {
+    "type": "",
+    "word": 64,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1121
+  },
+  "Emer Bat 42PA Contactor Status": {
+    "type": "",
+    "word": 172,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1135
+  },
+  "Main Bat 23PA Contactor Status": {
+    "type": "",
+    "word": 172,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1136
+  },
+  "AOA1_MFC": {
+    "type": "BNR",
+    "word": 319,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-30 to +70 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1144
+  },
+  "AOA2_MFC": {
+    "type": "BNR",
+    "word": 383,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-30 to +70 deg",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1145
+  },
+  "ELSTBYBUSVOLTAGE": {
+    "type": "BNR",
+    "word": 242,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32 V",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1168
+  },
+  "Engine 1 START ON": {
+    "type": "",
+    "word": 998,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1169
+  },
+  "Engine 2 START ON": {
+    "type": "",
+    "word": 998,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1170
+  },
+  "Idle Gate Locked": {
+    "type": "",
+    "word": 419,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1173
+  },
+  "CLA Left At or Below Feather": {
+    "type": "",
+    "word": 315,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1174
+  },
+  "CLA Left to Max": {
+    "type": "",
+    "word": 315,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1175
+  },
+  "CLA Right At or Below Feather": {
+    "type": "",
+    "word": 315,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1176
+  },
+  "CLA Right to Max": {
+    "type": "",
+    "word": 315,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1177
+  },
+  "Fire Handle Left position": {
+    "type": "",
+    "word": 998,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1178
+  },
+  "Fire Handle Right position": {
+    "type": "",
+    "word": 998,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1179
+  },
+  "Cruise Flight Level FMS1": {
+    "type": "BNR",
+    "word": 870,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32760 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1186
+  },
+  "Cruise Flight Level FMS2": {
+    "type": "BNR",
+    "word": 934,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 32760 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1187
+  },
+  "Flight Phase FMS1": {
+    "type": "",
+    "word": 480,
+    "msb": 3,
+    "lsb": 1,
+    "range": "0 to 6",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1188
+  },
+  "Flight Phase FMS2": {
+    "type": "",
+    "word": 511,
+    "msb": 3,
+    "lsb": 1,
+    "range": "0 to 6",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1189
+  },
+  "Fuel OnBoard FMS1": {
+    "type": "BNR",
+    "word": 867,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 kg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1190
+  },
+  "Fuel OnBoard FMS2": {
+    "type": "BNR",
+    "word": 931,
+    "msb": 12,
+    "lsb": 1,
+    "range": "0 to 8190 kg",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1191
+  },
+  "Time to Go Hours FMS1": {
+    "type": "BNR",
+    "word": 550,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 24 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1192
+  },
+  "Time to Go Minutes FMS1": {
+    "type": "BNR",
+    "word": 550,
+    "msb": 7,
+    "lsb": 2,
+    "range": "0 to 60 m",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1193
+  },
+  "Time to Go Seconds FMS1 (MSB)": {
+    "type": "BNR",
+    "word": 550,
+    "msb": 1,
+    "lsb": 1,
+    "range": "0 to 30 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1194
+  },
+  "Time to Go Seconds FMS1 (LSB)": {
+    "type": "BNR",
+    "word": 742,
+    "msb": 7,
+    "lsb": 3,
+    "range": "0 to 29 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1195
+  },
+  "Time to Go Hours FMS2": {
+    "type": "BNR",
+    "word": 678,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 24 h",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1196
+  },
+  "Time to Go Minutes FMS2": {
+    "type": "BNR",
+    "word": 678,
+    "msb": 7,
+    "lsb": 2,
+    "range": "0 to 60 m",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1197
+  },
+  "Time to Go Seconds FMS2 (MSB)": {
+    "type": "BNR",
+    "word": 678,
+    "msb": 1,
+    "lsb": 1,
+    "range": "0 to 30 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1198
+  },
+  "Time to Go Seconds FMS2 (LSB)": {
+    "type": "BNR",
+    "word": 742,
+    "msb": 12,
+    "lsb": 8,
+    "range": "0 to 29 s",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1199
+  },
+  "FUFLOATLOWLEVEL1": {
+    "type": "",
+    "word": 998,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1200
+  },
+  "FUFLOATLOWLEVEL2": {
+    "type": "",
+    "word": 998,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1201
+  },
+  "FUELECPUMPOFF1": {
+    "type": "",
+    "word": 921,
+    "msb": 8,
+    "lsb": 8,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1202
+  },
+  "FUELECPUMPOFF2": {
+    "type": "",
+    "word": 921,
+    "msb": 7,
+    "lsb": 7,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1203
+  },
+  "HLN caution 1 (alert_05020)": {
+    "type": "",
+    "word": 803,
+    "msb": 10,
+    "lsb": 10,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1256
+  },
+  "HLN caution 2 (alert_05020)": {
+    "type": "",
+    "word": 803,
+    "msb": 9,
+    "lsb": 9,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1257
+  },
+  "HLN caution 2 (alert_05030)": {
+    "type": "",
+    "word": 803,
+    "msb": 11,
+    "lsb": 11,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1258
+  },
+  "HYBRID_HOR_INTEGRITY_LIMIT1 (LSB)": {
+    "type": "BNR",
+    "word": 771,
+    "msb": 12,
+    "lsb": 8,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1262
+  },
+  "HYBRID_HOR_INTEGRITY_LIMIT2 (LSB)": {
+    "type": "BNR",
+    "word": 77,
+    "msb": 12,
+    "lsb": 8,
+    "range": "",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1263
+  },
+  "Horns Aileron & RH Elevator Anti-Ice  Fault (ICAILRELEV)": {
+    "type": "",
+    "word": 739,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1272
+  },
+  "Horns Rudder & LH Elevator Anti-Ice (ICRUDLELEV)": {
+    "type": "",
+    "word": 739,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1273
+  },
+  "NP governing cancel 1": {
+    "type": "",
+    "word": 998,
+    "msb": 11,
+    "lsb": 11,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1285
+  },
+  "NP governing cancel 2": {
+    "type": "",
+    "word": 998,
+    "msb": 12,
+    "lsb": 12,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1286
+  },
+  "PSWOW1 Left Main Gear": {
+    "type": "",
+    "word": 176,
+    "msb": 4,
+    "lsb": 4,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1289
+  },
+  "PSWOW1 Nose Gear": {
+    "type": "",
+    "word": 176,
+    "msb": 5,
+    "lsb": 5,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1290
+  },
+  "PSWOW1 Right Main Gear": {
+    "type": "",
+    "word": 176,
+    "msb": 6,
+    "lsb": 6,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1291
+  },
+  "PSWOW2 Left Main Gear": {
+    "type": "",
+    "word": 176,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1292
+  },
+  "PSWOW2 Nose Gear": {
+    "type": "",
+    "word": 176,
+    "msb": 2,
+    "lsb": 2,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1293
+  },
+  "PSWOW2 Right Main Gear": {
+    "type": "",
+    "word": 176,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1294
+  },
+  "ROAAS status1": {
+    "type": "",
+    "word": 675,
+    "msb": 12,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1338
+  },
+  "ROAAS status2": {
+    "type": "",
+    "word": 675,
+    "msb": 8,
+    "lsb": 5,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1339
+  },
+  "ROAAS Spare data": {
+    "type": "",
+    "word": 192,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 2.0,
+    "subframe": "1 to 4",
+    "row": 1340
+  },
+  "ROAAS caution1": {
+    "type": "",
+    "word": 675,
+    "msb": 3,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1342
+  },
+  "ROAAS caution2": {
+    "type": "",
+    "word": 675,
+    "msb": 1,
+    "lsb": 1,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1344
+  },
+  "BPCA Status 1A": {
+    "type": "",
+    "word": 26,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1345
+  },
+  "BPCA Status 2A": {
+    "type": "",
+    "word": 186,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-",
+    "rate": 4.0,
+    "subframe": "1 to 4",
+    "row": 1346
+  },
+  "Propeller1 ATPCS armed": {
+    "type": "",
+    "word": 998,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1347
+  },
+  "Propeller2 ATPCS armed": {
+    "type": "",
+    "word": 998,
+    "msb": 8,
+    "lsb": 8,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1348
+  },
+  "Propeller1 auto-feather command": {
+    "type": "",
+    "word": 998,
+    "msb": 9,
+    "lsb": 9,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1349
+  },
+  "Propeller2 auto-feather command": {
+    "type": "",
+    "word": 998,
+    "msb": 10,
+    "lsb": 10,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1350
+  },
+  "Rating selected 1": {
+    "type": "",
+    "word": 739,
+    "msb": 6,
+    "lsb": 3,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1351
+  },
+  "Rating selected 2": {
+    "type": "",
+    "word": 739,
+    "msb": 10,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1352
+  },
+  "Parking Brake Lever": {
+    "type": "",
+    "word": 803,
+    "msb": 7,
+    "lsb": 7,
+    "range": "-",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1353
+  },
+  "Minimum Decision Altitude Left  (unrestricted) (MSB)": {
+    "type": "BNR",
+    "word": 579,
+    "msb": 12,
+    "lsb": 1,
+    "range": "-16384 to 16376 ft",
+    "rate": 1.0,
+    "subframe": "1 to 4",
+    "row": 1358
+  }
+}
